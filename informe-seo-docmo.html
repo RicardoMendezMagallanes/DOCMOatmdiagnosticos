@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auditoría SEO – docmo-atmyortodoncia.com</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #0f1117; color: #e2e8f0; min-height: 100vh; }
+
+  header { background: linear-gradient(135deg, #1a1f2e 0%, #16213e 100%); padding: 40px 40px 30px; border-bottom: 1px solid #2d3748; }
+  header h1 { font-size: 1.6rem; font-weight: 700; color: #fff; }
+  header p { color: #94a3b8; margin-top: 6px; font-size: 0.95rem; }
+  header a { color: #60a5fa; text-decoration: none; }
+
+  .score-hero { background: linear-gradient(135deg, #1e293b, #0f172a); padding: 40px; text-align: center; margin: 30px 40px; border-radius: 16px; border: 1px solid #334155; }
+  .score-number { font-size: 5rem; font-weight: 900; color: #ef4444; line-height: 1; }
+  .score-label { font-size: 1rem; color: #94a3b8; margin-top: 8px; }
+  .score-bar-wrap { background: #1e293b; border-radius: 999px; height: 12px; width: 300px; margin: 20px auto 0; overflow: hidden; }
+  .score-bar { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #ef4444, #f97316); width: 30%; }
+
+  .badge { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; margin-left: 10px; vertical-align: middle; }
+  .badge-critical { background: #7f1d1d; color: #fca5a5; }
+  .badge-warn { background: #78350f; color: #fcd34d; }
+  .badge-ok { background: #14532d; color: #86efac; }
+
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 40px 60px; }
+
+  .section { margin-bottom: 28px; }
+  .section-header { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; background: #1e293b; border-radius: 12px 12px 0 0; border: 1px solid #334155; }
+  .section-title { font-size: 1rem; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+  .section-score { font-size: 1.2rem; font-weight: 900; }
+  .score-red { color: #ef4444; }
+  .score-orange { color: #f97316; }
+  .score-yellow { color: #eab308; }
+  .score-green { color: #22c55e; }
+
+  .section-body { background: #151b27; border: 1px solid #334155; border-top: none; border-radius: 0 0 12px 12px; overflow: hidden; }
+  .issue { display: flex; gap: 14px; padding: 16px 20px; border-bottom: 1px solid #1e293b; align-items: flex-start; }
+  .issue:last-child { border-bottom: none; }
+  .issue-icon { font-size: 1.1rem; margin-top: 1px; flex-shrink: 0; }
+  .issue-body h4 { font-size: 0.9rem; font-weight: 700; color: #f1f5f9; margin-bottom: 4px; }
+  .issue-body p { font-size: 0.82rem; color: #94a3b8; line-height: 1.5; }
+
+  .impact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 30px 0; }
+  .impact-card { background: #1e293b; border-radius: 12px; padding: 20px; border: 1px solid #334155; }
+  .impact-card h3 { font-size: 0.85rem; color: #94a3b8; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .impact-item { display: flex; align-items: center; gap: 8px; padding: 6px 0; font-size: 0.85rem; border-bottom: 1px solid #334155; }
+  .impact-item:last-child { border-bottom: none; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .dot-red { background: #ef4444; }
+  .dot-orange { background: #f97316; }
+  .dot-green { background: #22c55e; }
+
+  .category-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 30px 0; }
+  .cat-card { background: #1e293b; border-radius: 10px; padding: 16px; border: 1px solid #334155; text-align: center; }
+  .cat-score { font-size: 1.8rem; font-weight: 900; }
+  .cat-label { font-size: 0.75rem; color: #94a3b8; margin-top: 4px; }
+  .cat-bar-wrap { background: #0f172a; border-radius: 999px; height: 6px; margin-top: 10px; overflow: hidden; }
+  .cat-bar { height: 100%; border-radius: 999px; }
+
+  footer { text-align: center; padding: 30px; color: #475569; font-size: 0.8rem; border-top: 1px solid #1e293b; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🔍 Auditoría SEO Completa</h1>
+  <p>Sitio analizado: <a href="https://www.docmo-atmyortodoncia.com/" target="_blank">https://www.docmo-atmyortodoncia.com/</a> &nbsp;|&nbsp; Fecha: 8 de junio de 2026</p>
+</header>
+
+<div class="container">
+
+  <div class="score-hero">
+    <div class="score-number">30</div>
+    <div class="score-label">/ 100 &nbsp;–&nbsp; Puntuación SEO Global <span class="badge badge-critical">CRÍTICO</span></div>
+    <div class="score-bar-wrap"><div class="score-bar"></div></div>
+    <p style="margin-top:16px; color:#64748b; font-size:0.85rem;">El sitio tiene problemas críticos que impiden un buen posicionamiento en Google. Con las correcciones adecuadas puede superar 80/100.</p>
+  </div>
+
+  <!-- RESUMEN POR CATEGORÍA -->
+  <div class="category-grid">
+    <div class="cat-card">
+      <div class="cat-score score-red">10</div>
+      <div class="cat-label">Meta Tags</div>
+      <div class="cat-bar-wrap"><div class="cat-bar" style="width:10%; background:#ef4444;"></div></div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-score score-yellow">55</div>
+      <div class="cat-label">Headings</div>
+      <div class="cat-bar-wrap"><div class="cat-bar" style="width:55%; background:#eab308;"></div></div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-score score-orange">25</div>
+      <div class="cat-label">Imágenes</div>
+      <div class="cat-bar-wrap"><div class="cat-bar" style="width:25%; background:#f97316;"></div></div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-score score-red">0</div>
+      <div class="cat-label">Open Graph</div>
+      <div class="cat-bar-wrap"><div class="cat-bar" style="width:0%; background:#ef4444;"></div></div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-score score-red">0</div>
+      <div class="cat-label">Schema.org</div>
+      <div class="cat-bar-wrap"><div class="cat-bar" style="width:0%; background:#ef4444;"></div></div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-score score-orange">40</div>
+      <div class="cat-label">Sitemap</div>
+      <div class="cat-bar-wrap"><div class="cat-bar" style="width:40%; background:#f97316;"></div></div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-score score-yellow">65</div>
+      <div class="cat-label">Robots.txt</div>
+      <div class="cat-bar-wrap"><div class="cat-bar" style="width:65%; background:#eab308;"></div></div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-score score-yellow">50</div>
+      <div class="cat-label">Contenido</div>
+      <div class="cat-bar-wrap"><div class="cat-bar" style="width:50%; background:#eab308;"></div></div>
+    </div>
+  </div>
+
+  <!-- PRIORIDADES -->
+  <div class="impact-grid">
+    <div class="impact-card">
+      <h3>🔴 Impacto Alto – Corregir ya</h3>
+      <div class="impact-item"><div class="dot dot-red"></div>Title tag faltante en homepage</div>
+      <div class="impact-item"><div class="dot dot-red"></div>Meta descriptions en ambas páginas</div>
+      <div class="impact-item"><div class="dot dot-red"></div>Schema LocalBusiness / Dentist</div>
+      <div class="impact-item"><div class="dot dot-red"></div>Open Graph y Twitter Cards</div>
+      <div class="impact-item"><div class="dot dot-red"></div>Atributo de idioma en la página</div>
+    </div>
+    <div class="impact-card">
+      <h3>🟡 Impacto Medio – Esta semana</h3>
+      <div class="impact-item"><div class="dot dot-orange"></div>Canonical URL en todas las páginas</div>
+      <div class="impact-item"><div class="dot dot-orange"></div>Alt text en todas las imágenes</div>
+      <div class="impact-item"><div class="dot dot-orange"></div>Ampliar sitemap (más páginas)</div>
+      <div class="impact-item"><div class="dot dot-orange"></div>Un solo H1 claro en homepage</div>
+      <div class="impact-item"><div class="dot dot-orange"></div>Meta viewport explícito</div>
+    </div>
+    <div class="impact-card">
+      <h3>🟢 Impacto Bajo – Próximo mes</h3>
+      <div class="impact-item"><div class="dot dot-green"></div>Robots.txt con reglas de bloqueo</div>
+      <div class="impact-item"><div class="dot dot-green"></div>Ampliar contenido textual</div>
+      <div class="impact-item"><div class="dot dot-green"></div>Crear páginas por servicio</div>
+      <div class="impact-item"><div class="dot dot-green"></div>Optimizar formato de imágenes</div>
+      <div class="impact-item"><div class="dot dot-green"></div>Mejorar velocidad de carga</div>
+    </div>
+  </div>
+
+  <!-- 1. META TAGS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">🏷️ Meta Tags <span class="badge badge-critical">CRÍTICO</span></div>
+      <div class="section-score score-red">10/100</div>
+    </div>
+    <div class="section-body">
+      <div class="issue">
+        <div class="issue-icon">🔴</div>
+        <div class="issue-body">
+          <h4>Title tag ausente en la página principal</h4>
+          <p>La homepage no tiene título definido. Google usa el title como el enlace azul que aparece en los resultados de búsqueda: sin él, Google genera uno automáticamente que suele ser genérico e irrelevante, lo que reduce drásticamente los clics. La página de contacto sí tiene uno, pero la más importante del sitio no.</p>
+        </div>
+      </div>
+      <div class="issue">
+        <div class="issue-icon">🔴</div>
+        <div class="issue-body">
+          <h4>Meta description faltante en todas las páginas</h4>
+          <p>Ninguna página tiene descripción definida. Este texto aparece bajo el título en los resultados de Google y es lo que convence al usuario de hacer clic. Sin él, Google extrae fragmentos de texto aleatorios de la página que raramente invitan a entrar.</p>
+        </div>
+      </div>
+      <div class="issue">
+        <div class="issue-icon">🟡</div>
+        <div class="issue-body">
+          <h4>Idioma de la página no declarado</h4>
+          <p>La página no informa a Google ni a los navegadores en qué idioma está escrito el contenido. Esto afecta al posicionamiento en búsquedas en español y puede perjudicar la accesibilidad para usuarios con lectores de pantalla.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. HEADINGS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">📋 Estructura de Headings <span class="badge badge-warn">MEJORABLE</span></div>
+      <div class="section-score score-yellow">55/100</div>
+    </div>
+    <div class="section-body">
+      <div class="issue">
+        <div class="issue-icon">🟡</div>
+        <div class="issue-body">
+          <h4>Posible H1 duplicado en homepage</h4>
+          <p>Se detectaron dos títulos principales en la misma página. Google espera un único H1 por página que defina claramente el tema principal: tener dos compite entre sí y diluye la señal de relevancia que recibe el buscador.</p>
+        </div>
+      </div>
+      <div class="issue">
+        <div class="issue-icon">🟡</div>
+        <div class="issue-body">
+          <h4>El mismo H2 aparece repetido varias veces</h4>
+          <p>Un mismo título de sección se repite múltiples veces en la página. Esto confunde la estructura semántica del documento y le impide a Google entender qué secciones son distintas entre sí.</p>
+        </div>
+      </div>
+      <div class="issue">
+        <div class="issue-icon">🟢</div>
+        <div class="issue-body">
+          <h4>La jerarquía de títulos existe y sigue un orden lógico</h4>
+          <p>El sitio usa H1, H2 y H3 en orden descendente, lo cual es correcto. Esta estructura ayuda a Google a entender la organización del contenido.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. IMÁGENES -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">🖼️ Imágenes <span class="badge badge-critical">CRÍTICO</span></div>
+      <div class="section-score score-orange">25/100</div>
+    </div>
+    <div class="section-body">
+      <div class="issue">
+        <div class="issue-icon">🔴</div>
+        <div class="issue-body">
+          <h4>Imágenes sin descripción alternativa</h4>
+          <p>Al menos 2 a 3 imágenes, incluido el logo principal, no tienen texto alternativo. Google no puede ver imágenes: las entiende únicamente a través de su descripción de texto. Sin ella, esas imágenes son invisibles para el buscador y además el sitio incumple los estándares mínimos de accesibilidad web.</p>
+        </div>
+      </div>
+      <div class="issue">
+        <div class="issue-icon">🟡</div>
+        <div class="issue-body">
+          <h4>Formato de imágenes sin optimizar</h4>
+          <p>Aunque el sitio usa Cloudinary para servir imágenes (lo cual es positivo), no se detectó que las imágenes estén siendo entregadas en formatos modernos de menor peso. Imágenes pesadas aumentan el tiempo de carga, y Google penaliza en rankings a los sitios lentos, especialmente en móvil.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. OPEN GRAPH -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">📱 Open Graph & Redes Sociales <span class="badge badge-critical">CRÍTICO</span></div>
+      <div class="section-score score-red">0/100</div>
+    </div>
+    <div class="section-body">
+      <div class="issue">
+        <div class="issue-icon">🔴</div>
+        <div class="issue-body">
+          <h4>Sin etiquetas Open Graph</h4>
+          <p>Cuando alguien comparte el sitio en WhatsApp, Facebook o LinkedIn, no aparece ninguna imagen, título ni descripción: el enlace se ve como texto plano sin ningún atractivo visual. Para una clínica dental donde el boca a boca y las recomendaciones en redes son una fuente clave de pacientes, esto representa una pérdida directa de visitas.</p>
+        </div>
+      </div>
+      <div class="issue">
+        <div class="issue-icon">🔴</div>
+        <div class="issue-body">
+          <h4>Sin Twitter Cards</h4>
+          <p>Los enlaces compartidos en Twitter o X tampoco muestran imagen ni descripción. El sitio desaprovecha por completo el canal de redes sociales como fuente de tráfico.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. SCHEMA -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">🧠 Schema.org / Datos Estructurados <span class="badge badge-critical">CRÍTICO</span></div>
+      <div class="section-score score-red">0/100</div>
+    </div>
+    <div class="section-body">
+      <div class="issue">
+        <div class="issue-icon">🔴</div>
+        <div class="issue-body">
+          <h4>Sin datos estructurados de negocio local</h4>
+          <p>Google puede mostrar resultados enriquecidos para clínicas dentales: estrellas de reseñas, horarios de atención, dirección y teléfono directamente visibles en los resultados de búsqueda, sin que el usuario tenga que entrar al sitio. Sin esta información estructurada, la clínica es invisible en esas posiciones privilegiadas que sus competidores sí pueden ocupar. Es el elemento de mayor impacto potencial en este diagnóstico.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. SITEMAP -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">🗺️ Sitemap XML <span class="badge badge-warn">MEJORABLE</span></div>
+      <div class="section-score score-orange">40/100</div>
+    </div>
+    <div class="section-body">
+      <div class="issue">
+        <div class="issue-icon">🟢</div>
+        <div class="issue-body">
+          <h4>El sitemap existe y está referenciado correctamente</h4>
+          <p>El archivo de mapa del sitio está disponible y correctamente mencionado en el robots.txt, lo que permite a Google encontrarlo y usarlo para rastrear el sitio.</p>
+        </div>
+      </div>
+      <div class="issue">
+        <div class="issue-icon">🟡</div>
+        <div class="issue-body">
+          <h4>El sitemap solo contiene 2 páginas</h4>
+          <p>El mapa del sitio únicamente incluye la homepage y la página de contacto. Si existen otras páginas en el sitio, Google no las conoce a través de este archivo y puede tardar más en indexarlas o directamente no encontrarlas.</p>
+        </div>
+      </div>
+      <div class="issue">
+        <div class="issue-icon">🟡</div>
+        <div class="issue-body">
+          <h4>Todas las páginas tienen la misma prioridad máxima</h4>
+          <p>Asignar prioridad máxima a todas las páginas sin distinción le quita valor a esa señal: Google no puede saber cuál es la página más importante del sitio, lo que dificulta que distribuya correctamente el esfuerzo de rastreo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. ROBOTS.TXT -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">🤖 Robots.txt <span class="badge badge-warn">MEJORABLE</span></div>
+      <div class="section-score score-yellow">65/100</div>
+    </div>
+    <div class="section-body">
+      <div class="issue">
+        <div class="issue-icon">🟢</div>
+        <div class="issue-body">
+          <h4>El archivo robots.txt existe y apunta al sitemap</h4>
+          <p>La configuración básica es correcta. Google puede leer el archivo y a través de él encuentra el sitemap del sitio.</p>
+        </div>
+      </div>
+      <div class="issue">
+        <div class="issue-icon">🟡</div>
+        <div class="issue-body">
+          <h4>Sin restricciones de rastreo definidas</h4>
+          <p>El robots.txt no bloquea ninguna sección del sitio. Si existen páginas administrativas, de confirmación de formularios u otras URLs que no aportan valor SEO, Google las rastrea igualmente, consumiendo el presupuesto de rastreo que debería usarse en las páginas importantes.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. CANONICAL -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">🔗 URL Canónica <span class="badge badge-critical">CRÍTICO</span></div>
+      <div class="section-score score-red">0/100</div>
+    </div>
+    <div class="section-body">
+      <div class="issue">
+        <div class="issue-icon">🔴</div>
+        <div class="issue-body">
+          <h4>Ninguna página declara su URL canónica</h4>
+          <p>Sin esta declaración, si el sitio es accesible desde varias URLs distintas (con o sin www, con o sin barra final), Google puede tratar cada variante como una página diferente con contenido duplicado. Esto divide la autoridad del sitio entre múltiples versiones y penaliza el posicionamiento de todas ellas.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. CONTENIDO -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">📝 Contenido SEO <span class="badge badge-warn">MEJORABLE</span></div>
+      <div class="section-score score-yellow">50/100</div>
+    </div>
+    <div class="section-body">
+      <div class="issue">
+        <div class="issue-icon">🟢</div>
+        <div class="issue-body">
+          <h4>El contenido es relevante y está localizado para CABA</h4>
+          <p>El sitio menciona la ubicación, los servicios y los datos de contacto de forma clara. Esto es una base positiva para el posicionamiento en búsquedas locales de odontología en Buenos Aires.</p>
+        </div>
+      </div>
+      <div class="issue">
+        <div class="issue-icon">🟡</div>
+        <div class="issue-body">
+          <h4>Volumen de contenido textual muy escaso</h4>
+          <p>La cantidad de texto visible en el sitio es mínima. Google premia a las páginas que desarrollan sus temas en profundidad: con el nivel de contenido actual, el sitio difícilmente puede competir por búsquedas relevantes como "ortodoncia en CABA" o "dentista en Palermo" frente a competidores con páginas más completas.</p>
+        </div>
+      </div>
+      <div class="issue">
+        <div class="issue-icon">🟡</div>
+        <div class="issue-body">
+          <h4>Todos los servicios comparten una única página</h4>
+          <p>Ortodoncia, implantes, blanqueamiento y el resto de los tratamientos están agrupados en la misma página sin URLs propias. Esto impide que cada servicio posicione de forma independiente en Google: una persona buscando específicamente "implantes dentales CABA" nunca va a encontrar una página dedicada a ese tema.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESUMEN EJECUTIVO -->
+  <div style="background: linear-gradient(135deg, #1e293b, #0f172a); border-radius: 16px; padding: 30px; border: 1px solid #334155; margin-top: 20px;">
+    <h2 style="color:#fff; margin-bottom: 16px; font-size: 1.1rem;">📊 Resumen Ejecutivo</h2>
+    <p style="color:#94a3b8; line-height:1.7; font-size:0.9rem;">
+      El sitio <strong style="color:#f1f5f9">docmo-atmyortodoncia.com</strong> tiene una base técnica funcional (sitemap, robots.txt, Cloudinary), pero le faltan los elementos SEO más fundamentales que Google necesita para posicionarlo correctamente: título de página, descripciones, datos estructurados de negocio local y etiquetas para redes sociales.<br><br>
+      Los 5 problemas críticos identificados son todos invisibles para el visitante habitual, pero determinan directamente cuántas personas encuentran el sitio al buscar en Google. Su ausencia explica por qué el sitio obtiene una puntuación de <strong style="color:#ef4444">30 sobre 100</strong>.<br><br>
+      Para una clínica dental en CABA, la ausencia de datos estructurados de negocio local es especialmente grave: impide aparecer en Google Maps y en el panel de conocimiento de Google con horarios, dirección y teléfono directamente visibles en los resultados, posiciones que los competidores que sí los tienen ya están ocupando.
+    </p>
+    <div style="margin-top: 20px; display: flex; gap: 20px; flex-wrap: wrap;">
+      <div style="background:#7f1d1d; border-radius:8px; padding:12px 20px; color:#fca5a5; font-size:0.85rem;"><strong>5 problemas críticos</strong><br>Bloquean el posicionamiento</div>
+      <div style="background:#78350f; border-radius:8px; padding:12px 20px; color:#fcd34d; font-size:0.85rem;"><strong>5 mejoras importantes</strong><br>Amplían el alcance</div>
+      <div style="background:#14532d; border-radius:8px; padding:12px 20px; color:#86efac; font-size:0.85rem;"><strong>5 optimizaciones</strong><br>Refinan a largo plazo</div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  Informe generado por Claude Code · Auditoría SEO · 8 de junio de 2026 · docmo-atmyortodoncia.com
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auditoría Meta Ads – DOCMO ATM y Ortodoncia</title>
+  <style>
+    :root {
+      --rojo: #e63946;
+      --amarillo: #f4a261;
+      --verde: #2a9d8f;
+      --azul-oscuro: #1d3557;
+      --azul-medio: #457b9d;
+      --gris-claro: #f1f3f5;
+      --gris-medio: #dee2e6;
+      --texto: #212529;
+      --blanco: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #f0f2f5;
+      color: var(--texto);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      background: linear-gradient(135deg, #0a1628 0%, #1d3557 60%, #2c5282 100%);
+      color: var(--blanco);
+      padding: 48px 40px 40px;
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .badge-auditoria {
+      display: inline-block;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #a8d8ea;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+    }
+    .header h1 {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+    .header h1 span { color: #63b3ed; }
+    .header-meta {
+      font-size: 13px;
+      color: rgba(255,255,255,0.6);
+      margin-top: 6px;
+    }
+    .header-meta strong { color: rgba(255,255,255,0.85); }
+    .score-hero {
+      text-align: center;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 16px;
+      padding: 24px 36px;
+      min-width: 180px;
+    }
+    .score-hero .numero {
+      font-size: 56px;
+      font-weight: 900;
+      color: #e63946;
+      line-height: 1;
+    }
+    .score-hero .de-10 {
+      font-size: 20px;
+      color: rgba(255,255,255,0.5);
+      font-weight: 400;
+    }
+    .score-hero .label {
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+      margin-top: 6px;
+    }
+    .score-hero .estado {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fc8181;
+      margin-top: 4px;
+    }
+
+    /* ── LAYOUT ── */
+    .container { max-width: 900px; margin: 0 auto; padding: 32px 20px 60px; }
+
+    .section {
+      background: var(--blanco);
+      border-radius: 14px;
+      padding: 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.07), 0 4px 12px rgba(0,0,0,0.04);
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--azul-oscuro);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-title .icon {
+      width: 34px; height: 34px;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .icon-rojo { background: #fee2e2; }
+    .icon-amarillo { background: #fef3c7; }
+    .icon-azul { background: #dbeafe; }
+    .icon-verde { background: #d1fae5; }
+
+    /* ── DIAGNÓSTICO SEMÁFORO ── */
+    .diagnostico-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 14px;
+    }
+    .diag-item {
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .diag-item.rojo { background: #fff5f5; border: 1px solid #fed7d7; }
+    .diag-item.amarillo { background: #fffbeb; border: 1px solid #fde68a; }
+    .diag-item.verde { background: #f0fdf4; border: 1px solid #bbf7d0; }
+    .diag-dot {
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .diag-item.rojo .diag-dot { background: #e63946; }
+    .diag-item.amarillo .diag-dot { background: #f59e0b; }
+    .diag-item.verde .diag-dot { background: #10b981; }
+    .diag-item .diag-label { font-size: 13px; font-weight: 600; color: var(--texto); }
+    .diag-item .diag-status { font-size: 11px; margin-top: 2px; }
+    .diag-item.rojo .diag-status { color: #c53030; }
+    .diag-item.amarillo .diag-status { color: #92400e; }
+    .diag-item.verde .diag-status { color: #065f46; }
+
+    /* ── HALLAZGOS ── */
+    .hallazgo {
+      border-left: 4px solid;
+      padding: 16px 18px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 14px;
+    }
+    .hallazgo:last-child { margin-bottom: 0; }
+    .hallazgo.critico { border-color: var(--rojo); background: #fff5f5; }
+    .hallazgo.warning { border-color: var(--amarillo); background: #fffbeb; }
+    .hallazgo.info { border-color: var(--azul-medio); background: #eff6ff; }
+
+    .hallazgo-titulo {
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hallazgo.critico .hallazgo-titulo { color: #c53030; }
+    .hallazgo.warning .hallazgo-titulo { color: #92400e; }
+    .hallazgo.info .hallazgo-titulo { color: #1e40af; }
+
+    .tag-critico {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      background: #e63946;
+      color: white;
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+    .tag-warning {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      background: #f59e0b;
+      color: white;
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+
+    .hallazgo p {
+      font-size: 13.5px;
+      color: #444;
+      line-height: 1.65;
+    }
+
+    /* ── PIXEL CHECKLIST ── */
+    .pixel-list { list-style: none; }
+    .pixel-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--gris-medio);
+      font-size: 14px;
+    }
+    .pixel-list li:last-child { border-bottom: none; }
+    .pixel-x {
+      width: 20px; height: 20px;
+      background: #e63946;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: white;
+      font-size: 11px;
+      font-weight: 900;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .pixel-ok {
+      width: 20px; height: 20px;
+      background: #10b981;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: white;
+      font-size: 11px;
+      font-weight: 900;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .pixel-list li strong { color: var(--texto); font-weight: 600; }
+
+    /* ── COPY EJEMPLO ── */
+    .copy-box {
+      background: #f8fafc;
+      border: 1px solid var(--gris-medio);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .copy-box-header {
+      background: var(--azul-oscuro);
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 10px 18px;
+    }
+    .copy-box-body {
+      padding: 20px 22px;
+    }
+    .copy-box-body p {
+      font-size: 14px;
+      line-height: 1.7;
+      color: #333;
+      white-space: pre-line;
+    }
+    .copy-nota {
+      font-style: italic;
+      font-size: 13px;
+      color: #666;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--gris-medio);
+    }
+
+    /* ── ADS NO DETECTADOS ── */
+    .alerta-ads {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 20px 22px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .alerta-ads .alerta-icon { font-size: 24px; flex-shrink: 0; }
+    .alerta-ads .alerta-body h4 { font-size: 15px; font-weight: 700; color: #92400e; margin-bottom: 6px; }
+    .alerta-ads .alerta-body p { font-size: 13.5px; color: #78350f; line-height: 1.6; }
+
+    /* ── COMPARATIVA AD ↔ LANDING ── */
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 600px) { .match-grid { grid-template-columns: 1fr; } }
+    .match-card {
+      border-radius: 10px;
+      padding: 18px;
+      font-size: 13.5px;
+    }
+    .match-card.ad { background: #eff6ff; border: 1px solid #bfdbfe; }
+    .match-card.landing { background: #fdf4ff; border: 1px solid #e9d5ff; }
+    .match-card h4 { font-size: 13px; font-weight: 700; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; }
+    .match-card.ad h4 { color: #1e40af; }
+    .match-card.landing h4 { color: #6b21a8; }
+    .match-item {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      margin-bottom: 8px;
+      font-size: 13px;
+      color: #374151;
+    }
+    .match-item:last-child { margin-bottom: 0; }
+    .match-item .dot { font-size: 16px; flex-shrink: 0; line-height: 1.3; }
+
+    /* ── CTA FINAL ── */
+    .cta-section {
+      background: linear-gradient(135deg, #1d3557, #2c5282);
+      border-radius: 14px;
+      padding: 40px 36px;
+      text-align: center;
+      color: white;
+    }
+    .cta-section h2 { font-size: 26px; font-weight: 800; margin-bottom: 12px; }
+    .cta-section p { font-size: 15px; color: rgba(255,255,255,0.75); max-width: 520px; margin: 0 auto 28px; }
+    .cta-btn {
+      display: inline-block;
+      background: #e63946;
+      color: white;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 14px 36px;
+      border-radius: 30px;
+      text-decoration: none;
+      letter-spacing: 0.3px;
+    }
+    .cta-sub { font-size: 12px; color: rgba(255,255,255,0.45); margin-top: 14px; }
+
+    /* ── FICHA NEGOCIO ── */
+    .ficha-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 14px;
+    }
+    .ficha-item { font-size: 13.5px; }
+    .ficha-item .fi-label { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #9ca3af; margin-bottom: 3px; }
+    .ficha-item .fi-val { font-weight: 600; color: var(--texto); }
+
+    .divider { height: 1px; background: var(--gris-medio); margin: 20px 0; }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════ HEADER ════════════════════ -->
+<div class="header">
+  <div class="header-top">
+    <div>
+      <div class="badge-auditoria">Auditoría Meta Ads</div>
+      <h1>DOCMO <span>ATM y Ortodoncia</span></h1>
+      <div class="header-meta">
+        <strong>Buenos Aires, CABA</strong> &nbsp;·&nbsp; docmo-atmyortodoncia.com &nbsp;·&nbsp; Analizado el 8 de junio de 2026
+      </div>
+    </div>
+    <div class="score-hero">
+      <div class="numero">3<span class="de-10">/10</span></div>
+      <div class="label">Score general</div>
+      <div class="estado">Crítico</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════ CONTAINER ════════════════════ -->
+<div class="container">
+
+  <!-- FICHA DEL NEGOCIO -->
+  <div class="section">
+    <div class="section-title">
+      <div class="icon icon-azul">🏥</div>
+      Ficha del Negocio
+    </div>
+    <div class="ficha-grid">
+      <div class="ficha-item">
+        <div class="fi-label">Negocio</div>
+        <div class="fi-val">DOCMO ATM y Ortodoncia</div>
+      </div>
+      <div class="ficha-item">
+        <div class="fi-label">Rubro</div>
+        <div class="fi-val">Odontología especializada</div>
+      </div>
+      <div class="ficha-item">
+        <div class="fi-label">Servicios principales</div>
+        <div class="fi-val">ATM, Ortodoncia, Alineadores, Roncopatías, Apneas</div>
+      </div>
+      <div class="ficha-item">
+        <div class="fi-label">Ubicación</div>
+        <div class="fi-val">Billinghurst 1730, CABA</div>
+      </div>
+      <div class="ficha-item">
+        <div class="fi-label">En actividad desde</div>
+        <div class="fi-val">2011 (15 años)</div>
+      </div>
+      <div class="ficha-item">
+        <div class="fi-label">Página de Facebook</div>
+        <div class="fi-val">DOCATMyOrtodoncia</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIAGNÓSTICO RÁPIDO -->
+  <div class="section">
+    <div class="section-title">
+      <div class="icon icon-rojo">⚡</div>
+      Diagnóstico Express
+    </div>
+    <div class="diagnostico-grid">
+      <div class="diag-item rojo">
+        <div class="diag-dot"></div>
+        <div>
+          <div class="diag-label">Anuncios activos</div>
+          <div class="diag-status">No detectados</div>
+        </div>
+      </div>
+      <div class="diag-item rojo">
+        <div class="diag-dot"></div>
+        <div>
+          <div class="diag-label">Facebook Pixel</div>
+          <div class="diag-status">Ausente</div>
+        </div>
+      </div>
+      <div class="diag-item rojo">
+        <div class="diag-dot"></div>
+        <div>
+          <div class="diag-label">Google Analytics</div>
+          <div class="diag-status">Ausente</div>
+        </div>
+      </div>
+      <div class="diag-item rojo">
+        <div class="diag-dot"></div>
+        <div>
+          <div class="diag-label">Social Proof</div>
+          <div class="diag-status">No hay testimonios</div>
+        </div>
+      </div>
+      <div class="diag-item rojo">
+        <div class="diag-dot"></div>
+        <div>
+          <div class="diag-label">Landing apta para ads</div>
+          <div class="diag-status">No apta</div>
+        </div>
+      </div>
+      <div class="diag-item amarillo">
+        <div class="diag-dot"></div>
+        <div>
+          <div class="diag-label">CTA principal</div>
+          <div class="diag-status">WhatsApp (débil)</div>
+        </div>
+      </div>
+      <div class="diag-item amarillo">
+        <div class="diag-dot"></div>
+        <div>
+          <div class="diag-label">Copy / Headlines</div>
+          <div class="diag-status">Genérico</div>
+        </div>
+      </div>
+      <div class="diag-item verde">
+        <div class="diag-dot"></div>
+        <div>
+          <div class="diag-label">Presencia digital</div>
+          <div class="diag-status">Web + Facebook activos</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANUNCIOS ACTIVOS -->
+  <div class="section">
+    <div class="section-title">
+      <div class="icon icon-rojo">📢</div>
+      Anuncios Activos en Meta Ads Library
+    </div>
+
+    <div class="alerta-ads">
+      <div class="alerta-icon">⚠️</div>
+      <div class="alerta-body">
+        <h4>No se detectaron anuncios activos al momento del análisis</h4>
+        <p>
+          La Biblioteca de Anuncios de Meta no muestra campañas activas asociadas a la página <strong>DOCATMyOrtodoncia</strong> en Argentina. Esto significa que el negocio no está invirtiendo en publicidad paga en este momento, o los anuncios dejaron de correr recientemente.
+          <br /><br />
+          <strong>Por qué impacta:</strong> Sin campañas activas, DOCMO depende exclusivamente del tráfico orgánico (buscadores, boca en boca) para captar pacientes. En un mercado competitivo como odontología en CABA, esto limita el volumen de consultas nuevas y cede terreno a clínicas que sí invierten en paid.
+        </p>
+      </div>
+    </div>
+
+    <div class="hallazgo critico" style="margin-top:16px">
+      <div class="hallazgo-titulo">
+        <span class="tag-critico">CRÍTICO</span>
+        Sin inversión en Meta Ads = sin previsibilidad de pacientes nuevos
+      </div>
+      <p>
+        El modelo actual depende de que los potenciales pacientes lleguen solos. Sin anuncios activos no hay forma de controlar el volumen de consultas, ni de segmentar a personas con dolor de mandíbula, bruxismo o que buscan ortodoncia activamente en CABA. El negocio cede ese tráfico a sus competidores.
+      </p>
+    </div>
+  </div>
+
+  <!-- LANDING PAGE -->
+  <div class="section">
+    <div class="section-title">
+      <div class="icon icon-rojo">🖥️</div>
+      Análisis de Landing Page
+    </div>
+
+    <div class="hallazgo critico">
+      <div class="hallazgo-titulo">
+        <span class="tag-critico">CRÍTICO</span>
+        La landing actual no está en condiciones de recibir tráfico pago
+      </div>
+      <p>
+        La página principal funciona como un sitio de presentación corporativa, no como una herramienta de conversión. No tiene ninguno de los elementos que un usuario frío necesita para tomar la decisión de contactar: no hay testimonios reales de pacientes, no hay prueba de resultados, no hay señal de por qué elegir DOCMO por encima de cualquier otra clínica de CABA. El headline principal ("Especialistas en odontología en CABA") es una declaración de existencia, no una propuesta de valor. Si hoy se lanzara tráfico pago hacia esta página, el costo por consulta sería muy alto porque la mayoría de los visitantes abandonaría sin convertir. Cada peso invertido en ads produciría una fracción de los resultados que produciría con una página diseñada para convertir tráfico frío.
+      </p>
+    </div>
+
+    <div class="hallazgo warning" style="margin-top:0">
+      <div class="hallazgo-titulo">
+        <span class="tag-warning">ATENCIÓN</span>
+        El CTA principal (WhatsApp) tiene fricción para el usuario frío
+      </div>
+      <p>
+        Enviar a alguien que nunca oyó hablar de DOCMO directo a un chat de WhatsApp genera fricción: el usuario debe escribir él mismo, no sabe qué esperar, y muchos no llegan a enviar el mensaje. Esto eleva el abandono silencioso —visitas que llegan, no convierten, y jamás se rastrean porque tampoco hay pixel instalado.
+      </p>
+    </div>
+
+    <div class="hallazgo warning" style="margin-top:0">
+      <div class="hallazgo-titulo">
+        <span class="tag-warning">ATENCIÓN</span>
+        Los servicios ATM (nicho diferenciador) no tienen protagonismo
+      </div>
+      <p>
+        El tratamiento de ATM y roncopatías es el servicio más diferenciador y de mayor ticket que ofrece DOCMO —pocos especialistas lo trabajan en CABA. Sin embargo, en la página aparece listado al mismo nivel que el blanqueamiento dental. Este ocultamiento del diferenciador más fuerte es una pérdida directa de captación de pacientes con problemas de mandíbula, bruxismo o apnea que buscan activamente solución.
+      </p>
+    </div>
+  </div>
+
+  <!-- PIXEL Y TRACKING -->
+  <div class="section">
+    <div class="section-title">
+      <div class="icon icon-rojo">📡</div>
+      Pixel y Tracking
+    </div>
+    <p style="font-size:13.5px; color:#555; margin-bottom:18px;">
+      Sin medición no hay optimización posible. El siguiente checklist muestra lo que falta instalar antes de invertir un peso en publicidad.
+    </p>
+    <ul class="pixel-list">
+      <li>
+        <div class="pixel-x">✕</div>
+        <div><strong>Instalar Facebook Pixel en el sitio</strong><br />
+        <span style="font-size:12.5px; color:#666;">Sin él, Meta no puede saber quién visitó la web, no puede crear audiencias de remarketing, y el algoritmo no puede optimizar hacia las conversiones que importan.</span></div>
+      </li>
+      <li>
+        <div class="pixel-x">✕</div>
+        <div><strong>Configurar evento de conversión "Contacto / Lead"</strong><br />
+        <span style="font-size:12.5px; color:#666;">Cuando alguien envía el formulario o hace clic en WhatsApp, esa acción debe registrarse como evento. Sin esto no hay forma de saber qué anuncio genera pacientes reales.</span></div>
+      </li>
+      <li>
+        <div class="pixel-x">✕</div>
+        <div><strong>Instalar seguimiento de Analytics en el sitio</strong><br />
+        <span style="font-size:12.5px; color:#666;">Sin medición de tráfico, no se puede saber de dónde vienen los visitantes, qué páginas ven, ni dónde abandonan el proceso.</span></div>
+      </li>
+      <li>
+        <div class="pixel-x">✕</div>
+        <div><strong>Crear audiencias personalizadas de visitantes web</strong><br />
+        <span style="font-size:12.5px; color:#666;">Sin pixel activo no es posible hacer remarketing a quienes ya visitaron el sitio, que son los usuarios con mayor probabilidad de convertir.</span></div>
+      </li>
+      <li>
+        <div class="pixel-x">✕</div>
+        <div><strong>Activar seguimiento de conversiones de Meta CAPI</strong><br />
+        <span style="font-size:12.5px; color:#666;">Con el aumento de usuarios con bloqueadores de anuncios, el pixel solo no alcanza para medir correctamente. Se pierde parte de las conversiones reales.</span></div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- COPY Y CREATIVIDAD -->
+  <div class="section">
+    <div class="section-title">
+      <div class="icon icon-amarillo">✍️</div>
+      Análisis de Copy y Creatividad
+    </div>
+
+    <div class="hallazgo critico">
+      <div class="hallazgo-titulo">
+        <span class="tag-critico">CRÍTICO</span>
+        Los headlines hablan del negocio, no del paciente
+      </div>
+      <p>
+        "Especialistas en odontología en CABA" y "Confía en nuestra experiencia para tu salud bucal" son frases centradas en DOCMO, no en el dolor o el deseo del paciente. Un usuario que llega con dolor de mandíbula, que no puede dormir por bruxismo, o que quiere alinear su sonrisa no se reconoce en esos mensajes. El copy no tiene un gancho emocional ni conecta con el problema específico que impulsa la búsqueda.
+      </p>
+    </div>
+
+    <div class="hallazgo warning" style="margin-top:0">
+      <div class="hallazgo-titulo">
+        <span class="tag-warning">ATENCIÓN</span>
+        Sin diferenciación visible frente a la competencia
+      </div>
+      <p>
+        No hay en ningún punto del sitio una razón concreta para elegir DOCMO sobre cualquier otra clínica. Los 15 años de trayectoria se mencionan pero no se convierten en prueba: sin casos, sin números, sin resultados medibles, es solo un dato vacío para el usuario que no conoce la marca.
+      </p>
+    </div>
+
+    <div class="divider"></div>
+
+    <p style="font-size:13.5px; color:#555; margin-bottom:12px;"><strong>Ejemplo de potencial de mejora:</strong> así podría verse un anuncio que conecta con el dolor real del paciente.</p>
+
+    <div class="copy-box">
+      <div class="copy-box-header">Ejemplo de copy — Anuncio para ATM / Bruxismo</div>
+      <div class="copy-box-body">
+        <p>¿Te despertás con dolor de mandíbula o cabeza?
+
+Puede ser bruxismo o disfunción de ATM — dos problemas que la mayoría de los dentistas no trata con el enfoque correcto.
+
+En DOCMO llevamos 15 años especializados en esto. Evaluamos la causa real de tu dolor, no solo los síntomas.
+
+👉 Consultá sin compromiso — respondemos por WhatsApp hoy.</p>
+        <div class="copy-nota">
+          <em>Los copies adicionales y la estrategia creativa completa se desarrollan en la propuesta de trabajo.</em>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COHERENCIA AD ↔ LANDING -->
+  <div class="section">
+    <div class="section-title">
+      <div class="icon icon-amarillo">🔗</div>
+      Coherencia Ad ↔ Landing (Message Match)
+    </div>
+
+    <p style="font-size:13.5px; color:#555; margin-bottom:16px;">
+      El <em>message match</em> es la continuidad entre lo que el anuncio promete y lo que la landing entrega. Una ruptura aquí hace que el usuario sienta que llegó al lugar equivocado y abandone. Aunque DOCMO no tiene anuncios activos en este momento, este es el diagnóstico de lo que ocurriría si se lanzaran campañas con la landing actual.
+    </p>
+
+    <div class="match-grid">
+      <div class="match-card ad">
+        <h4>📢 Lo que un anuncio eficaz promete</h4>
+        <div class="match-item"><span class="dot">→</span> Solución a un dolor específico (bruxismo, mandíbula, alineación)</div>
+        <div class="match-item"><span class="dot">→</span> Especialistas con foco en el problema</div>
+        <div class="match-item"><span class="dot">→</span> Acción inmediata: "consultá hoy"</div>
+        <div class="match-item"><span class="dot">→</span> Tono empático y urgente</div>
+      </div>
+      <div class="match-card landing">
+        <h4>🖥️ Lo que la landing entrega hoy</h4>
+        <div class="match-item"><span class="dot">→</span> Listado genérico de servicios sin jerarquía</div>
+        <div class="match-item"><span class="dot">→</span> Presentación institucional de la clínica</div>
+        <div class="match-item"><span class="dot">→</span> CTA a WhatsApp sin contexto ni guía</div>
+        <div class="match-item"><span class="dot">→</span> Sin testimonios, sin prueba social, sin urgencia</div>
+      </div>
+    </div>
+
+    <div class="hallazgo critico" style="margin-top:16px">
+      <div class="hallazgo-titulo">
+        <span class="tag-critico">CRÍTICO</span>
+        Ruptura total del message match
+      </div>
+      <p>
+        Si un anuncio apunta al dolor de mandíbula o al deseo de alinear los dientes, y la landing recibe al usuario con "Especialistas en odontología en CABA", hay una desconexión inmediata. El usuario no confirma que llegó al lugar correcto, no encuentra la promesa del anuncio reflejada en la página, y abandona. Eso se traduce directamente en mayor costo por resultado y menor retorno sobre la inversión publicitaria.
+      </p>
+    </div>
+  </div>
+
+  <!-- CTA FINAL -->
+  <div class="cta-section">
+    <h2>¿Querés resolver todo esto?</h2>
+    <p>
+      Este informe muestra qué está fallando y por qué impacta en los resultados. La solución completa — estructura de campañas, creatividades, landing optimizada y configuración de tracking — está en la propuesta de trabajo.
+    </p>
+    <div class="cta-sub">Auditoría realizada · 8 de junio de 2026</div>
+  </div>
+
+</div><!-- /container -->
+</body>
+</html>

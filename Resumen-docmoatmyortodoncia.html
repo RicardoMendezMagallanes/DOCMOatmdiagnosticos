@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diagnóstico Digital — DOCMO ATM y Ortodoncia</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --critico: #dc2626;
+      --critico-bg: #fef2f2;
+      --critico-border: #fecaca;
+      --importante: #d97706;
+      --importante-bg: #fffbeb;
+      --importante-border: #fde68a;
+      --mejora: #2563eb;
+      --mejora-bg: #eff6ff;
+      --mejora-border: #bfdbfe;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --bg: #f1f5f9;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* HEADER */
+    .header {
+      background: linear-gradient(135deg, #0c1e3e 0%, #1a3a6e 55%, #1e4d8c 100%);
+      color: white;
+      padding: 60px 40px 64px;
+      position: relative;
+      overflow: hidden;
+    }
+    .header::before {
+      content: '🦷';
+      position: absolute;
+      right: 80px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 180px;
+      opacity: 0.04;
+      pointer-events: none;
+    }
+    .header::after {
+      content: '';
+      position: absolute;
+      bottom: -1px; left: 0; right: 0;
+      height: 44px;
+      background: var(--bg);
+      clip-path: ellipse(55% 100% at 50% 100%);
+    }
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 36px;
+      flex-wrap: wrap;
+      position: relative;
+    }
+    .header-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.11);
+      border: 1px solid rgba(255,255,255,0.28);
+      color: #93c5fd;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 5px 16px;
+      border-radius: 20px;
+      margin-bottom: 18px;
+    }
+    .header h1 {
+      font-size: 36px;
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+    .header h1 span { color: #60a5fa; }
+    .header-sub {
+      font-size: 15px;
+      color: rgba(255,255,255,0.62);
+      max-width: 480px;
+      margin-bottom: 10px;
+      line-height: 1.6;
+    }
+    .header-date {
+      font-size: 12px;
+      color: rgba(255,255,255,0.38);
+      font-weight: 500;
+    }
+
+    /* COUNTERS */
+    .counters {
+      display: flex;
+      gap: 0;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 20px;
+      padding: 22px 8px;
+      flex-shrink: 0;
+    }
+    .counter {
+      text-align: center;
+      padding: 0 22px;
+    }
+    .counter + .counter {
+      border-left: 1px solid rgba(255,255,255,0.12);
+    }
+    .counter .num {
+      font-size: 46px;
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 5px;
+    }
+    .counter.critico .num { color: #f87171; }
+    .counter.importante .num { color: #fbbf24; }
+    .counter.mejora .num { color: #34d399; }
+    .counter .label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: rgba(255,255,255,0.48);
+    }
+
+    /* MAIN CONTAINER */
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 44px 20px 80px;
+    }
+
+    /* INTRO BLOCK */
+    .intro {
+      background: white;
+      border-radius: 20px;
+      padding: 38px 42px;
+      margin-bottom: 36px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+    }
+    .intro h2 {
+      font-size: 21px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      color: var(--text);
+    }
+    .intro p {
+      font-size: 14.5px;
+      color: #475569;
+      line-height: 1.8;
+      margin-bottom: 14px;
+    }
+    .intro p:last-child { margin-bottom: 0; }
+    .intro-highlight {
+      background: #f8fafc;
+      border-left: 4px solid #60a5fa;
+      border-radius: 0 10px 10px 0;
+      padding: 14px 18px;
+      font-size: 14px;
+      color: #1e3a5f;
+      font-weight: 500;
+      line-height: 1.7;
+      margin-top: 18px;
+    }
+
+    /* SECTION LABEL */
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 40px 0 18px;
+    }
+    .section-label-bar {
+      flex: 1;
+      height: 2px;
+      border-radius: 2px;
+      opacity: 0.35;
+    }
+    .section-label-bar.critico { background: var(--critico); }
+    .section-label-bar.importante { background: var(--importante); }
+    .section-label-bar.mejora { background: var(--mejora); }
+    .section-label-text {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 7px 20px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+    .section-label-text.critico { background: var(--critico-bg); color: var(--critico); border: 1.5px solid var(--critico-border); }
+    .section-label-text.importante { background: var(--importante-bg); color: var(--importante); border: 1.5px solid var(--importante-border); }
+    .section-label-text.mejora { background: var(--mejora-bg); color: var(--mejora); border: 1.5px solid var(--mejora-border); }
+
+    /* PROBLEM CARD */
+    .card {
+      background: white;
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 8px rgba(0,0,0,0.05), 0 4px 16px rgba(0,0,0,0.04);
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .card:hover {
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      transform: translateY(-1px);
+    }
+
+    .card-top { height: 5px; }
+    .card-top.critico { background: linear-gradient(90deg, #b91c1c, #ef4444, #f87171); }
+    .card-top.importante { background: linear-gradient(90deg, #b45309, #f59e0b, #fbbf24); }
+    .card-top.mejora { background: linear-gradient(90deg, #1d4ed8, #3b82f6, #60a5fa); }
+
+    .card-body { padding: 26px 30px 28px; }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      gap: 12px;
+    }
+    .card-cat {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .card-icon {
+      width: 42px; height: 42px;
+      border-radius: 11px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 19px;
+      flex-shrink: 0;
+    }
+    .card-icon.critico { background: var(--critico-bg); }
+    .card-icon.importante { background: var(--importante-bg); }
+    .card-icon.mejora { background: var(--mejora-bg); }
+
+    .card-cat-text {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+    }
+    .card-badge {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 5px 16px;
+      border-radius: 20px;
+      flex-shrink: 0;
+    }
+    .card-badge.critico { background: var(--critico); color: white; }
+    .card-badge.importante { background: var(--importante); color: white; }
+    .card-badge.mejora { background: var(--mejora); color: white; }
+
+    .card-title {
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 18px;
+      line-height: 1.35;
+    }
+
+    .card-section { margin-bottom: 14px; }
+    .card-section:last-child { margin-bottom: 0; }
+
+    .card-section-label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .card-section-text {
+      font-size: 13.5px;
+      color: #475569;
+      line-height: 1.75;
+    }
+
+    .card-impact {
+      background: #f8fafc;
+      border-left: 3px solid;
+      border-radius: 0 10px 10px 0;
+      padding: 13px 18px;
+      font-size: 13.5px;
+      color: #334155;
+      line-height: 1.7;
+      margin-top: 14px;
+    }
+    .card-impact.critico { border-color: var(--critico); }
+    .card-impact.importante { border-color: var(--importante); }
+    .card-impact.mejora { border-color: var(--mejora); }
+    .card-impact strong { color: var(--text); }
+
+    /* CLOSING */
+    .closing {
+      background: white;
+      border-radius: 20px;
+      padding: 42px;
+      margin-top: 40px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+    }
+    .closing h2 {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 22px;
+      color: var(--text);
+    }
+    .closing p {
+      font-size: 14.5px;
+      color: #475569;
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+    .closing p:last-child { margin-bottom: 0; }
+    .closing-highlight {
+      background: linear-gradient(135deg, #f0f9ff, #eff6ff);
+      border: 1px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 22px 26px;
+      margin: 24px 0;
+      font-size: 14px;
+      color: #1e3a5f;
+      line-height: 1.75;
+    }
+    .closing-highlight strong { color: #1d4ed8; }
+    .closing-stats {
+      display: flex;
+      gap: 12px;
+      margin: 24px 0;
+      flex-wrap: wrap;
+    }
+    .closing-stat {
+      flex: 1;
+      min-width: 140px;
+      border-radius: 12px;
+      padding: 16px 20px;
+      text-align: center;
+    }
+    .closing-stat.c { background: var(--critico-bg); border: 1px solid var(--critico-border); }
+    .closing-stat.i { background: var(--importante-bg); border: 1px solid var(--importante-border); }
+    .closing-stat.m { background: var(--mejora-bg); border: 1px solid var(--mejora-border); }
+    .closing-stat .stat-num { font-size: 32px; font-weight: 900; line-height: 1; margin-bottom: 4px; }
+    .closing-stat.c .stat-num { color: var(--critico); }
+    .closing-stat.i .stat-num { color: var(--importante); }
+    .closing-stat.m .stat-num { color: var(--mejora); }
+    .closing-stat .stat-label { font-size: 12px; font-weight: 600; color: var(--text-muted); }
+    .closing-note {
+      font-size: 13px;
+      color: #94a3b8;
+      font-style: italic;
+      border-top: 1px solid #f1f5f9;
+      padding-top: 18px;
+      margin-top: 20px;
+    }
+
+    /* FOOTER */
+    .footer {
+      text-align: center;
+      padding: 32px 20px;
+      color: #94a3b8;
+      font-size: 12.5px;
+    }
+
+    @media (max-width: 680px) {
+      .header { padding: 40px 20px 64px; }
+      .header::before { display: none; }
+      .header h1 { font-size: 26px; }
+      .header-inner { flex-direction: column; }
+      .counters { width: 100%; justify-content: center; padding: 18px 4px; }
+      .counter { padding: 0 14px; }
+      .counter .num { font-size: 36px; }
+      .intro, .closing { padding: 26px 22px; }
+      .card-body { padding: 20px 22px 22px; }
+      .card-title { font-size: 15.5px; }
+      .closing-stats { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <div>
+      <div class="header-badge">Diagnóstico Digital</div>
+      <h1>DOCMO <span>ATM y Ortodoncia</span></h1>
+      <p class="header-sub">Lo que encontramos en tu presencia digital y cómo te afecta como negocio</p>
+      <p class="header-date">Junio de 2026 &nbsp;·&nbsp; Análisis de web · redes sociales · publicidad · posicionamiento en Google</p>
+    </div>
+    <div class="counters">
+      <div class="counter critico">
+        <div class="num">10</div>
+        <div class="label">Críticos</div>
+      </div>
+      <div class="counter importante">
+        <div class="num">7</div>
+        <div class="label">Importantes</div>
+      </div>
+      <div class="counter mejora">
+        <div class="num">3</div>
+        <div class="label">Mejoras</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTAINER -->
+<div class="container">
+
+  <!-- INTRO -->
+  <div class="intro">
+    <h2>Hola, DOCMO 👋</h2>
+    <p>Hemos revisado en detalle tu presencia en internet: tu página web, tus redes sociales, cómo aparecés en Google, qué pasa cuando alguien quiere encontrarte o recomendarte, y si tu publicidad digital está en condiciones de generar pacientes nuevos.</p>
+    <p>Lo que encontramos no es raro. La mayoría de los negocios de salud que no han tenido acompañamiento digital tienen exactamente estos mismos puntos pendientes. Y lo más importante: <strong>DOCMO tiene una base excelente</strong> — 15 años de trayectoria, 448 reseñas en plataformas con 4 estrellas, y una especialidad (ATM + apnea del sueño) que prácticamente no tiene competencia en Buenos Aires. Lo que falta es que todo eso se vea, se comunique y se aproveche.</p>
+    <div class="intro-highlight">
+      Este documento explica cada punto encontrado en lenguaje claro, sin tecnicismos. Para cada problema vas a encontrar qué es, cómo te afecta hoy, y qué nivel de urgencia tiene. Son 20 puntos en total — todos tienen solución.
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!--                        CRÍTICOS                              -->
+  <!-- ============================================================ -->
+  <div class="section-label">
+    <div class="section-label-bar critico"></div>
+    <div class="section-label-text critico">🔴 Críticos — Afectan directamente la captación de pacientes</div>
+    <div class="section-label-bar critico"></div>
+  </div>
+
+  <!-- CARD 1 -->
+  <div class="card">
+    <div class="card-top critico"></div>
+    <div class="card-body">
+      <div class="card-header">
+        <div class="card-cat">
+          <div class="card-icon critico">📢</div>
+          <div class="card-cat-text">Publicidad digital</div>
+        </div>
+        <div class="card-badge critico">Crítico</div>
+      </div>
+      <div class="card-title">No hay publicidad activa en redes y eso limita cuántos pacientes nuevos podés conseguir</div>
+      <div class="card-section">
+        <div class="card-section-label">¿Qué significa esto?</div>
+        <div class="card-section-text">Imaginá que tenés el mejor consultorio de Buenos Aires, pero nadie pone un cartel ni un aviso en el barrio. Eso es lo que pasa en internet cuando no hay anuncios activos: tu negocio no aparece donde la gente está buscando. Al momento del análisis, no se encontraron campañas de publicidad corriendo en Facebook ni en Instagram asociadas a DOCMO.</div>
+      </div>
+      <div class="card-impact critico">
+        <strong>Cómo afecta a tu negocio:</strong> Cada día que pasa, potenciales pacientes con dolor de mandíbula, bruxismo o que buscan ortodoncia están viendo los anuncios de otras clínicas y eligiéndolas. Sin publicidad activa, el número de consultas nuevas queda completamente librado al azar — no hay forma de acelerarlo cuando lo necesitás ni de controlarlo en los meses flojos.
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 2 -->
+  <div class="card">
+    <div class="card-top critico"></div>
+    <div class="card-body">
+      <div class="card-header">
+        <div class="card-cat">
+          <div class="card-icon critico">⚙️</div>
+          <div class="card-cat-text">Medición</div>
+        </div>
+        <div class="card-badge critico">Crítico</div>
+      </div>
+      <div class="card-title">No hay ningún sistema instalado para saber qué funciona y qué no en tu presencia digital</div>
+      <div class="card-section">
+        <div class="card-section-label">¿Qué significa esto?</div>
+        <div class="card-section-text">Es como manejar un negocio sin caja registradora ni libro de ventas: no sabés cuánta gente visitó tu web, de dónde vino ni qué hizo antes de llamar. Las herramientas que permiten medir esto —el Pixel de Meta y Google Analytics— no están instaladas en tu sitio. El Pixel es el sistema que le dice a Facebook qué personas visitaron tu web; Analytics es el que te muestra toda esa actividad.</div>
+      </div>
+      <div class="card-impact critico">
+        <strong>Cómo afecta a tu negocio:</strong> Sin medición, no hay forma de saber qué mensajes generan consultas, qué publicidad funciona o dónde se van las personas que visitan tu web sin contactar. Cada peso invertido en publicidad se gasta completamente a ciegas. Y quien abandona tu sitio sin llamar desaparece para siempre porque no hay forma de volver a llegar a esa persona.
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 3 -->
+  <div class="card">
+    <div class="card-top critico"></div>
+    <div class="card-body">
+      <div class="card-header">
+        <div class="card-cat">
+          <div class="card-icon critico">💻</div>
+          <div class="card-cat-text">Página web</div>
+        </div>
+        <div class="card-badge critico">Crítico</div>
+      </div>
+      <div class="card-title">Tu página web muestra los servicios pero no convierte visitas en consultas</div>
+      <div class="card-section">
+        <div class="card-section-label">¿Qué significa esto?</div>
+        <div class="card-section-text">Una página web puede funcionar como un escaparate —que solo muestra lo que hay— o como un vendedor que convence al cliente de dar el paso. La tuya funciona como escaparate: presenta los servicios, pero no tiene los elementos que llevan a alguien que nunca oyó hablar de DOCMO a decir "quiero sacar un turno". No hay testimonios de pacientes reales, no hay fotos de resultados, no hay razones concretas para elegirlos frente a cualquier otra clínica.</div>
+      </div>
+      <div class="card-impact critico">
+        <strong>Cómo afecta a tu negocio:</strong> La mayoría de quienes llegan a tu web se van sin hacer nada. Si se lanzara publicidad pagada hoy con esta web, cada consulta conseguida costaría mucho más de lo necesario porque gran parte del dinero se pierde en personas que llegan, no encuentran lo que necesitan para decidir, y se van sin dejar rastro.
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 4 -->
+  <div class="card">
+    <div class="card-top critico"></div>
+    <div class="card-body">
+      <div class="card-header">
+        <div class="card-cat">
+          <div class="card-icon critico">⭐</div>
+          <div class="card-cat-text">Reputación</div>
+        </div>
+        <div class="card-badge critico">Crítico</div>
+      </div>
+      <div class="card-title">Tenés 448 reseñas en plataformas, con 4 estrellas y ninguna aparece en tu propia web</div>
+      <div class="card-section">
+        <div class="card-section-label">¿Qué significa esto?</div>
+        <div class="card-section-text">448 pacientes se tomaron el tiempo de escribir una opinión positiva sobre DOCMO en distintas plataformas. Eso es un activo de confianza enorme: la mayoría de las clínicas dentales del barrio tiene menos de 100 reseñas. Pero si alguien entra a tu página web, no ve ni una sola de esas opiniones en ningún lugar del sitio.</div>
+      </div>
+      <div class="card-impact critico">
+        <strong>Cómo afecta a tu negocio:</strong> Saber que otros pacientes tuvieron una buena experiencia es uno de los factores que más influyen en la decisión de llamar. Un visitante que llega a tu web desde Google no tiene forma de ver ese historial de confianza, y puede terminar eligiendo una clínica con menos años y menos reputación, pero que sí muestra sus opiniones.
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 5 -->
+  <div class="card">
+    <div class="card-top critico"></div>
+    <div class="card-body">
+      <div class="card-header">
+        <div class="card-cat">
+          <div class="card-icon critico">📷</div>
+          <div class="card-cat-text">Contenido</div>
+        </div>
+        <div class="card-badge critico">Crítico</div>
+      </div>
+      <div class="card-title">No hay fotos de resultados ni casos reales de tratamientos en la web</div>
+      <div class="card-section">
+        <div class="card-section-label">¿Qué significa esto?</div>
+        <div class="card-section-text">En odontología, ver resultados reales es lo que más convence a una persona a elegir una clínica. Actualmente tu web no tiene ninguna foto de antes y después, ningún caso tratado, ninguna evidencia visual de los trabajos realizados. Solo texto que describe los servicios de forma genérica.</div>
+      </div>
+      <div class="card-impact critico">
+        <strong>Cómo afecta a tu negocio:</strong> Una persona que está pensando en ortodoncia o alineadores quiere ver sonrisas reales de pacientes que ya pasaron por el proceso antes de decidirse. Sin eso, tu web no responde la pregunta más importante que tiene esa persona: "¿me puedo fiar de este lugar para algo tan visible como mi sonrisa?"
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 6 -->
+  <div class="card">
+    <div class="card-top critico"></div>
+    <div class="card-body">
+      <div class="card-header">
+        <div class="card-cat">
+          <div class="card-icon critico">👨‍⚕️</div>
+          <div class="card-cat-text">Confianza</div>
+        </div>
+        <div class="card-badge critico">Crítico</div>
+      </div>
+      <div class="card-title">No se sabe quiénes son los profesionales que atienden en DOCMO</div>
+      <div class="card-section">
+        <div class="card-section-label">¿Qué significa esto?</div>
+        <div class="card-section-text">Tu web no presenta a ningún profesional del equipo. No hay fotos, nombres, especialidades ni formación de los dentistas que atienden. El consultorio existe, pero las personas que lo integran son invisibles para quien visita el sitio por primera vez.</div>
+      </div>
+      <div class="card-impact critico">
+        <strong>Cómo afecta a tu negocio:</strong> Cuando alguien elige una clínica dental, no elige solo un lugar: elige a la persona que va a atenderle. En el sector salud, la confianza en el profesional es un factor decisivo. Sin poder ver a quién le va a confiar su salud, muchas personas eligen otra clínica donde sí conocen de antemano al especialista.
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 7 -->
+  <div class="card">
+    <div class="card-top critico"></div>
+    <div class="card-body">
+      <div class="card-header">
+        <div class="card-cat">
+          <div class="card-icon critico">🏆</div>
+          <div class="card-cat-text">Diferenciación</div>
+        </div>
+        <div class="card-badge critico">Crítico</div>
+      </div>
+      <div class="card-title">Tu especialidad más poderosa —ATM y apnea del sueño— está escondida entre servicios comunes</div>
+      <div class="card-section">
+        <div class="card-section-label">¿Qué significa esto?</div>
+        <div class="card-section-text">DOCMO es especialista en el tratamiento de problemas de mandíbula (ATM) y apnea del sueño desde la odontología, una combinación que prácticamente no existe en Buenos Aires. Sin embargo, en tu web y redes sociales esto aparece listado como un ítem más entre blanqueamiento dental y otros servicios comunes, sin ningún protagonismo especial ni desarrollo propio.</div>
+      </div>
+      <div class="card-impact critico">
+        <strong>Cómo afecta a tu negocio:</strong> Hay personas en Buenos Aires que buscan activamente un especialista en dolor de mandíbula, bruxismo o apnea del sueño y no encuentran a DOCMO porque esa especialidad no está destacada en ningún canal. Es terreno cedido gratuitamente a competidores que no tienen ni la mitad de tu experiencia en esas áreas.
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 8 -->
+  <div class="card">
+    <div class="card-top critico"></div>
+    <div class="card-body">
+      <div class="card-header">
+        <div class="card-cat">
+          <div class="card-icon critico">📱</div>
+          <div class="card-cat-text">Identidad de marca</div>
+        </div>
+        <div class="card-badge critico">Crítico</div>
+      </div>
+      <div class="card-title">Tu nombre de negocio es diferente en cada red social</div>
+      <div class="card-section">
+        <div class="card-section-label">¿Qué significa esto?</div>
+        <div class="card-section-text">En la web te llamás "DOCMO ATM y Ortodoncia", en Instagram aparecés como "ATM Odontología", en Facebook como "DOC ATM y Ortodoncia" y en YouTube como "@atmodontologia". Son cuatro nombres distintos para el mismo negocio, y ninguno coincide del todo con los demás.</div>
+      </div>
+      <div class="card-impact critico">
+        <strong>Cómo afecta a tu negocio:</strong> Un paciente satisfecho que quiere recomendarte a un familiar no sabe qué nombre dar para que te encuentren. Alguien que te ve en Instagram y luego te busca en Google puede pensar que son negocios distintos. Esta fragmentación hace que cada esfuerzo de marketing construya reconocimiento sobre un nombre diferente, sin que ninguno acumule suficiente peso.
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 9 -->
+  <div class="card">
+    <div class="card-top critico"></div>
+    <div class="card-body">
+      <div class="card-header">
+        <div class="card-cat">
+          <div class="card-icon critico">🔍</div>
+          <div class="card-cat-text">Posicionamiento en Google</div>
+        </div>
+        <div class="card-badge critico">Crítico</div>
+      </div>
+      <div class="card-title">Google no puede leer bien tu página web y por eso no la muestra en los primeros resultados</div>
+      <div class="card-section">
+        <div class="card-section-label">¿Qué significa esto?</div>
+        <div class="card-section-text">Los buscadores como Google "leen" las páginas web siguiendo ciertas normas técnicas. Para posicionar bien una página necesitan encontrar un título definido, una descripción, información del negocio en un formato específico y otras señales técnicas. Tu web no tiene casi ninguno de estos elementos: falta el título de la página principal, las descripciones, y la información estructurada que Google necesita para mostrarte en el mapa y en los resultados de búsqueda locales. La puntuación SEO de tu sitio es de 30 sobre 100.</div>
+      </div>
+      <div class="card-impact critico">
+        <strong>Cómo afecta a tu negocio:</strong> Cuando alguien busca "dentista ATM Buenos Aires" o "tratamiento bruxismo CABA", tu clínica aparece muy por debajo de competidores con menos trayectoria pero con la web configurada correctamente. También estás perdiendo la posición privilegiada en Google Maps que incluye horarios, teléfono y dirección directamente visibles — esa posición que tus competidores ya están ocupando.
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 10 -->
+  <div class="card">
+    <div class="card-top critico"></div>
+    <div class="card-body">
+      <div class="card-header">
+        <div class="card-cat">
+          <div class="card-icon critico">💬</div>
+          <div class="card-cat-text">Redes sociales</div>
+        </div>
+        <div class="card-badge critico">Crítico</div>
+      </div>
+      <div class="card-title">Cuando alguien comparte tu web por WhatsApp o redes sociales, no aparece ninguna imagen ni descripción</div>
+      <div class="card-section">
+        <div class="card-section-label">¿Qué significa esto?</div>
+        <div class="card-section-text">Cuando un paciente comparte el link de tu web por WhatsApp para recomendarte a alguien, no aparece ninguna foto, ningún título ni ningún texto descriptivo. El link se ve como texto plano, sin ningún atractivo visual. Tu sitio no tiene configuradas las etiquetas técnicas que le dicen a WhatsApp, Facebook e Instagram qué imagen y texto mostrar cuando alguien lo comparte.</div>
+      </div>
+      <div class="card-impact critico">
+        <strong>Cómo afecta a tu negocio:</strong> El boca a boca digital —que un paciente comparta tu web con un conocido que lo necesita— es una fuente muy valiosa de consultas nuevas. Cuando ese compartido llega como un link anónimo sin imagen ni descripción, la mayoría de las personas directamente no hace clic. Una recomendación que podría haber traído un paciente nuevo no produce ningún resultado.
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!--                       IMPORTANTES                            -->
+  <!-- ============================================================ -->
+  <div class="section-label">
+    <div class="section-label-bar importante"></div>
+    <div class="section-label-text importante">🟡 Importantes — Afectan significativamente el rendimiento</div>
+    <div class="section-label-bar importante"></div>
+  </div>
+
+  <!-- CARD 11 -->
+  <div class="card">
+    <div class="card-top importante"></div>
+    <div class="card-body">
+      <div class="card-header">
+        <div class="card-cat">
+          <div class="card-icon importante">📲</div>
+          <div class="card-cat-text">Página web</div>
+        </div>
+        <div class="card-badge importante">Importante</div>
+      </div>
+      <div class="card-title">El botón de WhatsApp no funciona bien para alguien que llega por primera vez</div>
+      <div class="card-section">
+        <div class="card-section-label">¿Qué significa esto?</div>
+        <div class="card-section-text">Cuando alguien llega a tu web por primera vez y quiere contactar, lo llevás directamente a un chat de WhatsApp. Para un paciente que ya te conoce y confía en vos, funciona perfecto. Para alguien que acaba de llegar por primera vez, genera inseguridad: no sabe qué escribir, no sabe qué esperar de la respuesta, y muchos directamente no lo hacen.</div>
+      </div>
+      <div class="card-impact importante">
+        <strong>Cómo afecta a tu negocio:</strong> Una parte importante de los visitantes nuevos abandona sin contactar, no porque no les interese el servicio, sino porque el primer paso para hacerlo les genera dudas. Son consultas que se pierden en silencio, sin que quede ningún rastro de que esa persona estuvo interesada.
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 12 -->
+  <div class="card">
+    <div class="card-top importante"></div>
+    <div class="card-body">
+      <div class="card-header">
+        <div class="card-cat">
+          <div class="card-icon importante">✍️</div>
+          <div class="card-cat-text">Comunicación</div>
+        </div>
+        <div class="card-badge importante">Importante</div>
+      </div>
+      <div class="card-title">Los textos de tu web hablan de la clínica, no del problema de quien está buscando</div>
+      <div class="card-section">
+        <div class="card-section-label">¿Qué significa esto?</div>
+        <div class="card-section-text">Los mensajes principales de tu web dicen cosas como "Especialistas en odontología en CABA" o "Confiá en nuestra experiencia para tu salud bucal". Esos textos hablan de DOCMO. Pero la persona que llega buscando, llega con un problema real y concreto: le duele la mandíbula, no puede dormir bien por el ronquido, quiere alinear sus dientes.</div>
+      </div>
+      <div class="card-impact importante">
+        <strong>Cómo afecta a tu negocio:</strong> Si alguien llega con un problema específico y la web no le habla directamente de ese problema, no siente que llegó al lugar correcto y se va. Es la diferencia entre un consultorio que habla de sí mismo y uno que le dice al paciente "entendemos exactamente lo que te está pasando y tenemos la solución".
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 13 -->
+  <div class="card">
+    <div class="card-top importante"></div>
+    <div class="card-body">
+      <div class="card-header">
+        <div class="card-cat">
+          <div class="card-icon importante">📍</div>
+          <div class="card-cat-text">Presencia local</div>
+        </div>
+        <div class="card-badge importante">Importante</div>
+      </div>
+      <div class="card-title">No aparecés en Doctoralia, el directorio de salud más usado en Argentina</div>
+      <div class="card-section">
+        <div class="card-section-label">¿Qué significa esto?</div>
+        <div class="card-section-text">Doctoralia es el sitio más utilizado en Argentina para buscar especialistas médicos y dentales, leer opiniones de pacientes y pedir turnos online. Es como el Google Maps, pero específicamente para el sector salud. Al momento del análisis, no se encontró un perfil activo y completo de DOCMO en esa plataforma.</div>
+      </div>
+      <div class="card-impact importante">
+        <strong>Cómo afecta a tu negocio:</strong> Muchas personas que buscan un especialista en problemas de mandíbula u ortodoncia van primero a Doctoralia. Si no tenés perfil ahí, directamente no existís para ese grupo de potenciales pacientes. Es un canal de captación que tus competidores pueden estar usando y vos no.
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 14 -->
+  <div class="card">
+    <div class="card-top importante"></div>
+    <div class="card-body">
+      <div class="card-header">
+        <div class="card-cat">
+          <div class="card-icon importante">📸</div>
+          <div class="card-cat-text">Redes sociales</div>
+        </div>
+        <div class="card-badge importante">Importante</div>
+      </div>
+      <div class="card-title">Tu Instagram tiene muchos seguidores que no son pacientes potenciales y eso reduce tu alcance real</div>
+      <div class="card-section">
+        <div class="card-section-label">¿Qué significa esto?</div>
+        <div class="card-section-text">En algún momento se usó una táctica de seguir a muchas cuentas para que te sigan de vuelta. El resultado es que gran parte de los seguidores no tienen ningún interés real en tus especialidades. Instagram le muestra tus publicaciones principalmente a esas personas, y como no interactúan, el sistema reduce automáticamente el alcance de todo lo que publicás.</div>
+      </div>
+      <div class="card-impact importante">
+        <strong>Cómo afecta a tu negocio:</strong> Aunque publicás con regularidad, tus publicaciones llegan a muy poca gente calificada. El esfuerzo que se pone en crear contenido para Instagram produce una fracción del resultado que produciría si la audiencia fuera de calidad. Es como poner un aviso en una revista que no lee tu cliente ideal.
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 15 -->
+  <div class="card">
+    <div class="card-top importante"></div>
+    <div class="card-body">
+      <div class="card-header">
+        <div class="card-cat">
+          <div class="card-icon importante">📧</div>
+          <div class="card-cat-text">Captación</div>
+        </div>
+        <div class="card-badge importante">Importante</div>
+      </div>
+      <div class="card-title">No hay forma de mantener el contacto con alguien que se interesa pero todavía no está listo para sacar turno</div>
+      <div class="card-section">
+        <div class="card-section-label">¿Qué significa esto?</div>
+        <div class="card-section-text">Muchas personas visitan tu web, les interesa lo que ven, pero todavía no están listas para agendar una consulta. Sin ningún mecanismo para capturar su contacto —un formulario simple, una guía informativa descargable, algo que justifique dejar sus datos— esas personas se van y no hay forma de volver a llegar a ellas.</div>
+      </div>
+      <div class="card-impact importante">
+        <strong>Cómo afecta a tu negocio:</strong> En salud, la decisión de hacer una consulta puede tardar semanas o incluso meses desde el primer interés. Si no hay ningún vínculo con esas personas durante ese tiempo, cuando finalmente decidan avanzar van a elegir la clínica que estuvo más presente, no necesariamente la mejor.
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 16 -->
+  <div class="card">
+    <div class="card-top importante"></div>
+    <div class="card-body">
+      <div class="card-header">
+        <div class="card-cat">
+          <div class="card-icon importante">🔄</div>
+          <div class="card-cat-text">Fidelización</div>
+        </div>
+        <div class="card-badge importante">Importante</div>
+      </div>
+      <div class="card-title">No hay ningún contacto digital con los pacientes después de que pasan por el consultorio</div>
+      <div class="card-section">
+        <div class="card-section-label">¿Qué significa esto?</div>
+        <div class="card-section-text">Una vez que un paciente se va del consultorio, no existe ningún sistema para mantener esa relación activa: no hay mensajes de seguimiento, no hay pedido de reseñas para Google, no hay comunicación periódica, no hay nada que los vincule con DOCMO más allá del tratamiento presencial.</div>
+      </div>
+      <div class="card-impact importante">
+        <strong>Cómo afecta a tu negocio:</strong> Los pacientes existentes son la fuente más barata y confiable de nuevos pacientes —a través de recomendaciones— y de ingresos recurrentes. Sin comunicación post-consulta, se pierde la oportunidad de que un paciente satisfecho se convierta en embajador del negocio o vuelva para un segundo tratamiento.
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 17 -->
+  <div class="card">
+    <div class="card-top importante"></div>
+    <div class="card-body">
+      <div class="card-header">
+        <div class="card-cat">
+          <div class="card-icon importante">🗂️</div>
+          <div class="card-cat-text">Posicionamiento en Google</div>
+        </div>
+        <div class="card-badge importante">Importante</div>
+      </div>
+      <div class="card-title">Todos los tratamientos están en una sola página, lo que impide que Google te muestre para búsquedas específicas</div>
+      <div class="card-section">
+        <div class="card-section-label">¿Qué significa esto?</div>
+        <div class="card-section-text">Ortodoncia, alineadores, ATM, apnea del sueño y blanqueamiento dental están todos juntos en la misma página, sin páginas individuales para cada uno. Para que Google pueda mostrar tu clínica cuando alguien busca específicamente uno de esos tratamientos, necesita que exista una página dedicada exclusivamente a ese tema.</div>
+      </div>
+      <div class="card-impact importante">
+        <strong>Cómo afecta a tu negocio:</strong> Alguien que busca "alineadores invisibles Buenos Aires" o "tratamiento apnea del sueño CABA" no llega a ninguna página dedicada a ese servicio porque no existe. Tu clínica pierde presencia en todas esas búsquedas específicas que tienen la mayor intención de compra: personas que ya decidieron que quieren el servicio y solo están eligiendo dónde hacerlo.
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!--                         MEJORAS                              -->
+  <!-- ============================================================ -->
+  <div class="section-label">
+    <div class="section-label-bar mejora"></div>
+    <div class="section-label-text mejora">🔵 Mejoras — Optimizaciones recomendables</div>
+    <div class="section-label-bar mejora"></div>
+  </div>
+
+  <!-- CARD 18 -->
+  <div class="card">
+    <div class="card-top mejora"></div>
+    <div class="card-body">
+      <div class="card-header">
+        <div class="card-cat">
+          <div class="card-icon mejora">▶️</div>
+          <div class="card-cat-text">Redes sociales</div>
+        </div>
+        <div class="card-badge mejora">Mejora</div>
+      </div>
+      <div class="card-title">Tenés un canal de YouTube con contenido valioso que no está conectado al resto de tu presencia digital</div>
+      <div class="card-section">
+        <div class="card-section-label">¿Qué significa esto?</div>
+        <div class="card-section-text">DOCMO tiene un canal de YouTube con contenido sobre ATM y apnea del sueño, lo cual es una ventaja real frente a los competidores. Sin embargo, ese canal aparece desconectado del resto: no está enlazado desde la web ni se usa como parte de una estrategia coordinada con Instagram y Facebook.</div>
+      </div>
+      <div class="card-impact mejora">
+        <strong>Cómo afecta a tu negocio:</strong> YouTube es el segundo buscador más grande del mundo. Los videos sobre síntomas de ATM, bruxismo o apnea del sueño pueden aparecer cuando alguien busca información sobre esos temas, atrayendo pacientes potenciales de forma orgánica y gratuita. Actualmente ese potencial no se está aprovechando.
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 19 -->
+  <div class="card">
+    <div class="card-top mejora"></div>
+    <div class="card-body">
+      <div class="card-header">
+        <div class="card-cat">
+          <div class="card-icon mejora">💰</div>
+          <div class="card-cat-text">Comunicación</div>
+        </div>
+        <div class="card-badge mejora">Mejora</div>
+      </div>
+      <div class="card-title">La web no da ninguna referencia sobre cómo acceder económicamente a los tratamientos</div>
+      <div class="card-section">
+        <div class="card-section-label">¿Qué significa esto?</div>
+        <div class="card-section-text">No hay ninguna mención en la web a rangos de precios, opciones de financiamiento, obras sociales que se aceptan o si existe una consulta inicial sin cargo. En el contexto económico actual, muchas personas dudan en dar el primer paso de contactar porque no saben si el servicio está dentro de sus posibilidades.</div>
+      </div>
+      <div class="card-impact mejora">
+        <strong>Cómo afecta a tu negocio:</strong> Parte del abandono silencioso de la web puede deberse a que los visitantes asumen que el servicio está fuera de su alcance sin llegar a consultar. Agregar aunque sea una orientación básica —"consulta sin cargo" o "financiación disponible"— puede reducir esa barrera de entrada.
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 20 -->
+  <div class="card">
+    <div class="card-top mejora"></div>
+    <div class="card-body">
+      <div class="card-header">
+        <div class="card-cat">
+          <div class="card-icon mejora">✉️</div>
+          <div class="card-cat-text">Imagen profesional</div>
+        </div>
+        <div class="card-badge mejora">Mejora</div>
+      </div>
+      <div class="card-title">El email de contacto publicado es una dirección de Gmail, no una corporativa</div>
+      <div class="card-section">
+        <div class="card-section-label">¿Qué significa esto?</div>
+        <div class="card-section-text">El email que aparece en la web como contacto principal es una dirección de Gmail. Para una clínica con 15 años de trayectoria y especialidades de alto valor, lo esperado es una dirección con el nombre del propio negocio —algo como contacto@docmo.com.ar— que refuerce la imagen institucional.</div>
+      </div>
+      <div class="card-impact mejora">
+        <strong>Cómo afecta a tu negocio:</strong> En salud, cada detalle contribuye a la percepción de profesionalismo. Un email de Gmail puede generar dudas en pacientes nuevos que están evaluando varias clínicas. Es un cambio simple que refuerza la imagen de negocio establecido y serio en un sector donde la confianza lo es todo.
+      </div>
+    </div>
+  </div>
+
+  <!-- CLOSING -->
+  <div class="closing">
+    <h2>¿Qué significa todo esto en conjunto?</h2>
+
+    <div class="closing-stats">
+      <div class="closing-stat c">
+        <div class="stat-num">10</div>
+        <div class="stat-label">Problemas críticos</div>
+      </div>
+      <div class="closing-stat i">
+        <div class="stat-num">7</div>
+        <div class="stat-label">Puntos importantes</div>
+      </div>
+      <div class="closing-stat m">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Mejoras recomendadas</div>
+      </div>
+    </div>
+
+    <p>En este diagnóstico encontramos <strong>20 puntos de mejora</strong> distribuidos en toda la presencia digital de DOCMO. Es una lista larga, pero hay algo importante a destacar: ninguno de estos problemas tiene que ver con la calidad del trabajo que hacen como profesionales. Tiene que ver exclusivamente con cómo ese trabajo —y esa trayectoria— se comunica y se muestra en internet.</p>
+
+    <p>La situación de fondo es esta: DOCMO tiene activos que la mayoría de las clínicas del barrio no tienen. 15 años de experiencia, 448 reseñas con 4 estrellas, y una especialidad —ATM combinada con apnea del sueño— que prácticamente no tiene competencia real en Buenos Aires. El diagnóstico muestra que ninguno de esos activos está siendo aprovechado digitalmente.</p>
+
+    <div class="closing-highlight">
+      La combinación más urgente a resolver son tres puntos críticos que hoy operan juntos como un cuello de botella: <strong>no hay publicidad activa</strong> para llegar a nuevos pacientes, <strong>no hay medición instalada</strong> para saber qué funciona, y <strong>la web no está preparada para convertir visitas en consultas</strong>. Resolver estos tres primero es lo que mayor impacto inmediato tendría en el volumen de consultas nuevas.
+    </div>
+
+    <p>Todo lo que aparece en este documento tiene solución concreta. No hay nada aquí que requiera empezar desde cero ni reconstruir el negocio. DOCMO ya tiene la parte más difícil: la reputación, la trayectoria y la especialización. Lo que falta es hacer que todo eso trabaje digitalmente.</p>
+
+    <p class="closing-note">Este documento forma parte del diagnóstico completo que hemos preparado para DOCMO ATM y Ortodoncia.</p>
+  </div>
+
+</div>
+
+<div class="footer">
+  Diagnóstico Digital &nbsp;·&nbsp; DOCMO ATM y Ortodoncia &nbsp;·&nbsp; Junio de 2026
+</div>
+
+</body>
+</html>

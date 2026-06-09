@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auditoría Digital — DOCMO ATM y Ortodoncia</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #f0f4f8;
+      color: #1a2332;
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15,39,68,0.97);
+      backdrop-filter: blur(8px);
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      gap: 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      overflow-x: auto;
+    }
+    .nav a {
+      color: rgba(255,255,255,0.6);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 14px 18px;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      transition: color .2s, border-color .2s;
+    }
+    .nav a:hover { color: #fff; border-color: #64b5f6; }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, #0f2744 0%, #1a4480 60%, #2060b0 100%);
+      color: white;
+      padding: 60px 40px 56px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '🦷';
+      position: absolute;
+      right: 60px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 160px;
+      opacity: 0.05;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0; right: 0;
+      height: 48px;
+      background: #f0f4f8;
+      clip-path: ellipse(55% 100% at 50% 100%);
+    }
+    .hero-inner { max-width: 960px; margin: 0 auto; position: relative; }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 20px;
+      padding: 4px 16px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .hero h1 { font-size: 38px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 8px; }
+    .hero h1 span { color: #64b5f6; }
+    .hero-sub { font-size: 15px; opacity: 0.7; margin-bottom: 40px; }
+    .hero-meta { display: flex; gap: 36px; flex-wrap: wrap; }
+    .hero-meta-item { display: flex; flex-direction: column; }
+    .hero-meta-item .label { font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; opacity: 0.5; margin-bottom: 2px; }
+    .hero-meta-item .value { font-size: 14px; font-weight: 600; }
+
+    /* LAYOUT */
+    .container { max-width: 960px; margin: 0 auto; padding: 44px 20px 80px; }
+
+    /* SCORE BANNER */
+    .score-banner {
+      background: white;
+      border-radius: 20px;
+      padding: 36px 40px;
+      margin-bottom: 32px;
+      box-shadow: 0 4px 32px rgba(0,0,0,0.07);
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+    .score-donut {
+      position: relative;
+      width: 128px;
+      height: 128px;
+      flex-shrink: 0;
+    }
+    .score-donut svg { transform: rotate(-90deg); }
+    .score-donut-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .score-donut-label .num { font-size: 30px; font-weight: 800; color: #f59e0b; line-height: 1; }
+    .score-donut-label .den { font-size: 13px; color: #9ca3af; }
+    .score-text { flex: 1; min-width: 200px; }
+    .score-text h2 { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+    .score-text p { color: #6b7280; font-size: 14px; max-width: 440px; line-height: 1.6; }
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      flex: 1;
+      min-width: 260px;
+    }
+    .score-item {
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .score-item .area { font-size: 10px; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px; }
+    .score-item .bar-wrap { background: #e5e7eb; border-radius: 4px; height: 5px; margin-bottom: 4px; }
+    .score-item .bar { height: 5px; border-radius: 4px; }
+    .score-item .pts { font-size: 12px; font-weight: 700; }
+    .bar-red    { background: #ef4444; }
+    .bar-orange { background: #f59e0b; }
+    .bar-green  { background: #22c55e; }
+    .pts-red    { color: #ef4444; }
+    .pts-orange { color: #f59e0b; }
+    .pts-green  { color: #22c55e; }
+
+    /* RESUMEN EJECUTIVO */
+    .exec-summary {
+      background: white;
+      border-radius: 20px;
+      padding: 36px 40px;
+      margin-bottom: 32px;
+      box-shadow: 0 4px 32px rgba(0,0,0,0.06);
+    }
+    .exec-summary h2 { font-size: 18px; font-weight: 800; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+    .exec-3col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .exec-block { border-radius: 14px; padding: 20px; }
+    .exec-block.estado   { background: #f0f9ff; border-top: 3px solid #3b82f6; }
+    .exec-block.problema { background: #fef2f2; border-top: 3px solid #ef4444; }
+    .exec-block.oport    { background: #f0fdf4; border-top: 3px solid #22c55e; }
+    .exec-block h3 { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+    .exec-block.estado   h3 { color: #2563eb; }
+    .exec-block.problema h3 { color: #dc2626; }
+    .exec-block.oport    h3 { color: #16a34a; }
+    .exec-block p { font-size: 13.5px; color: #374151; line-height: 1.6; }
+
+    /* OPP BOX */
+    .opp-box {
+      background: linear-gradient(135deg, #1e3a5f 0%, #1a4480 100%);
+      color: white;
+      border-radius: 20px;
+      padding: 32px 40px;
+      margin-bottom: 32px;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+    }
+    .opp-icon { font-size: 36px; flex-shrink: 0; margin-top: 2px; }
+    .opp-body h2 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+    .opp-body p { font-size: 14px; line-height: 1.7; opacity: 0.9; }
+    .opp-body p strong { color: #90caf9; }
+
+    /* SECTION CARD */
+    .section-card {
+      background: white;
+      border-radius: 20px;
+      padding: 36px 40px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid #f1f5f9;
+    }
+    .section-icon {
+      width: 48px; height: 48px;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; flex-shrink: 0;
+    }
+    .icon-blue   { background: #dbeafe; }
+    .icon-pink   { background: #fce7f3; }
+    .icon-green  { background: #dcfce7; }
+    .icon-purple { background: #ede9fe; }
+    .icon-orange { background: #ffedd5; }
+    .icon-red    { background: #fee2e2; }
+    .icon-teal   { background: #ccfbf1; }
+    .icon-dark   { background: #1e293b; }
+
+    .section-header-text h2 { font-size: 19px; font-weight: 700; }
+    .section-header-text .sub { font-size: 12px; color: #9ca3af; margin-top: 2px; }
+    .score-badge {
+      margin-left: auto;
+      font-size: 13px; font-weight: 700;
+      padding: 5px 16px;
+      border-radius: 20px;
+    }
+    .badge-red    { background: #fee2e2; color: #dc2626; }
+    .badge-orange { background: #ffedd5; color: #d97706; }
+    .badge-green  { background: #dcfce7; color: #16a34a; }
+
+    /* FINDING */
+    .finding { border-radius: 12px; padding: 18px 20px; margin-bottom: 12px; }
+    .finding:last-child { margin-bottom: 0; }
+    .finding-ok   { background: #f0fdf4; border-left: 4px solid #22c55e; }
+    .finding-warn { background: #fffbeb; border-left: 4px solid #f59e0b; }
+    .finding-bad  { background: #fef2f2; border-left: 4px solid #ef4444; }
+    .finding-info { background: #f0f9ff; border-left: 4px solid #3b82f6; }
+    .finding h4 { font-size: 14px; font-weight: 700; margin-bottom: 5px; }
+    .finding p  { font-size: 13.5px; color: #4b5563; line-height: 1.55; }
+    .finding p strong { color: #1f2937; }
+
+    /* METRIC ROW */
+    .metric-row { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 24px; }
+    .metric-card {
+      flex: 1; min-width: 110px;
+      background: #f8fafc; border-radius: 14px;
+      padding: 18px 16px; text-align: center;
+      border: 1px solid #e2e8f0;
+    }
+    .metric-card .mval { font-size: 26px; font-weight: 800; line-height: 1; margin-bottom: 4px; }
+    .metric-card .mlabel { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: #6b7280; }
+    .metric-card .mtag {
+      display: inline-block; margin-top: 6px;
+      font-size: 11px; padding: 2px 10px; border-radius: 10px; font-weight: 600;
+    }
+    .tag-ok   { background: #dcfce7; color: #15803d; }
+    .tag-warn { background: #fef3c7; color: #b45309; }
+    .tag-bad  { background: #fee2e2; color: #b91c1c; }
+
+    /* TWO COL */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    /* TABLE */
+    .audit-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .audit-table th {
+      background: #f1f5f9; padding: 10px 14px;
+      text-align: left; font-size: 11px;
+      text-transform: uppercase; letter-spacing: 0.8px; color: #64748b;
+    }
+    .audit-table td { padding: 12px 14px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+    .audit-table tr:last-child td { border-bottom: none; }
+    .audit-table tr:hover td { background: #fafafa; }
+
+    .pill {
+      display: inline-block; padding: 3px 12px;
+      border-radius: 20px; font-size: 12px; font-weight: 600;
+    }
+    .pill-red    { background: #fee2e2; color: #dc2626; }
+    .pill-orange { background: #ffedd5; color: #d97706; }
+    .pill-green  { background: #dcfce7; color: #15803d; }
+    .pill-blue   { background: #dbeafe; color: #1d4ed8; }
+    .pill-gray   { background: #f1f5f9; color: #475569; }
+
+    /* FUNNEL */
+    .funnel { display: flex; flex-direction: column; }
+    .funnel-step { display: flex; align-items: stretch; gap: 20px; }
+    .funnel-left { display: flex; flex-direction: column; align-items: center; width: 34px; flex-shrink: 0; }
+    .funnel-dot {
+      width: 34px; height: 34px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 700; color: white; flex-shrink: 0;
+    }
+    .funnel-line { width: 2px; flex: 1; background: #e5e7eb; margin: 4px auto; min-height: 20px; }
+    .funnel-content { flex: 1; padding-bottom: 20px; }
+    .funnel-content h4 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+    .funnel-content p { font-size: 13px; color: #6b7280; }
+    .funnel-content .leak {
+      display: inline-block; margin-top: 6px;
+      font-size: 12px; background: #fef2f2; color: #dc2626;
+      border-radius: 6px; padding: 3px 10px; font-weight: 600;
+    }
+
+    /* COHERENCE */
+    .coherence-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .coherence-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 14px 18px; border-radius: 12px;
+      background: #f8fafc; border: 1px solid #e2e8f0;
+    }
+    .coherence-icon { font-size: 20px; flex-shrink: 0; }
+    .coherence-body .clabel { font-size: 10px; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.5px; }
+    .coherence-body .cval { font-size: 13px; font-weight: 600; }
+    .coherence-body .cstatus { font-size: 12px; }
+    .cstatus-ok   { color: #16a34a; }
+    .cstatus-warn { color: #d97706; }
+    .cstatus-bad  { color: #dc2626; }
+
+    /* FOOTER */
+    footer {
+      background: #1a2332; color: rgba(255,255,255,0.45);
+      text-align: center; padding: 32px;
+      font-size: 13px; line-height: 1.8;
+    }
+    footer strong { color: rgba(255,255,255,0.75); }
+
+    @media print {
+      .nav { display: none; }
+      body { background: white; }
+      .section-card, .score-banner, .exec-summary { box-shadow: none; border: 1px solid #e5e7eb; }
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 40px 20px 56px; }
+      .hero h1 { font-size: 26px; }
+      .hero::before { display: none; }
+      .score-banner, .exec-3col, .score-grid, .two-col, .coherence-grid {
+        grid-template-columns: 1fr; flex-direction: column;
+      }
+      .score-grid { grid-template-columns: repeat(2,1fr); }
+      .section-card { padding: 24px 20px; }
+      .opp-box { flex-direction: column; }
+      .nav { padding: 0 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#scores">Puntuaciones</a>
+  <a href="#resumen">Resumen</a>
+  <a href="#web">Web</a>
+  <a href="#redes">Redes</a>
+  <a href="#reputacion">Reputación</a>
+  <a href="#oferta">Oferta</a>
+  <a href="#embudo">Embudo</a>
+  <a href="#marca">Marca</a>
+  <a href="#competencia">Competencia</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Auditoría de Negocio Digital</div>
+    <h1>DOCMO <span>ATM y Ortodoncia</span></h1>
+    <p class="hero-sub">Análisis completo de presencia digital · redes sociales · oferta · reputación · embudo de ventas</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="label">Fecha</span>
+        <span class="value">8 de junio de 2026</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="label">Web analizada</span>
+        <span class="value">docmo-atmyortodoncia.com</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="label">Mercado</span>
+        <span class="value">CABA, Buenos Aires</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="label">En el mercado desde</span>
+        <span class="value">2011 (15 años)</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="label">Especialidades</span>
+        <span class="value">ATM · Ortodoncia · Apnea del sueño</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- PUNTUACIONES -->
+  <div id="scores" class="score-banner">
+    <div class="score-donut">
+      <svg width="128" height="128" viewBox="0 0 128 128">
+        <circle cx="64" cy="64" r="52" fill="none" stroke="#f3f4f6" stroke-width="16"/>
+        <circle cx="64" cy="64" r="52" fill="none" stroke="#f59e0b" stroke-width="16"
+          stroke-dasharray="187 327" stroke-linecap="round"/>
+      </svg>
+      <div class="score-donut-label">
+        <div class="num">5.2</div>
+        <div class="den">/ 10</div>
+      </div>
+    </div>
+    <div class="score-text">
+      <h2>Presencia digital mejorable</h2>
+      <p>Base sólida: 15 años de trayectoria, especialidad diferenciada y 448 reseñas en múltiples plataformas. Pero la ejecución digital desaprovecha casi todos esos activos.</p>
+    </div>
+    <div class="score-grid">
+      <div class="score-item">
+        <div class="area">Web / UX</div>
+        <div class="bar-wrap"><div class="bar bar-red" style="width:40%"></div></div>
+        <div class="pts pts-red">4 / 10</div>
+      </div>
+      <div class="score-item">
+        <div class="area">Redes Sociales</div>
+        <div class="bar-wrap"><div class="bar bar-red" style="width:40%"></div></div>
+        <div class="pts pts-red">4 / 10</div>
+      </div>
+      <div class="score-item">
+        <div class="area">Reputación</div>
+        <div class="bar-wrap"><div class="bar bar-green" style="width:70%"></div></div>
+        <div class="pts pts-green">7 / 10</div>
+      </div>
+      <div class="score-item">
+        <div class="area">Oferta</div>
+        <div class="bar-wrap"><div class="bar bar-orange" style="width:50%"></div></div>
+        <div class="pts pts-orange">5 / 10</div>
+      </div>
+      <div class="score-item">
+        <div class="area">Embudo de ventas</div>
+        <div class="bar-wrap"><div class="bar bar-red" style="width:40%"></div></div>
+        <div class="pts pts-red">4 / 10</div>
+      </div>
+      <div class="score-item">
+        <div class="area">Coherencia de marca</div>
+        <div class="bar-wrap"><div class="bar bar-red" style="width:30%"></div></div>
+        <div class="pts pts-red">3 / 10</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESUMEN EJECUTIVO -->
+  <div id="resumen" class="exec-summary">
+    <h2>📋 Resumen ejecutivo</h2>
+    <div class="exec-3col">
+      <div class="exec-block estado">
+        <h3>Estado actual</h3>
+        <p>Clínica consolidada con 15 años de trayectoria, ubicada en Barrio Norte, CABA. Tiene especialidades de alto valor (ATM y apnea del sueño) y una reputación online sólida con 448 reseñas en plataformas. Sin embargo, su presencia digital no refleja ni aprovecha ese potencial.</p>
+      </div>
+      <div class="exec-block problema">
+        <h3>El problema principal</h3>
+        <p>La web, las redes y la comunicación de marca están desconectadas entre sí y no comunican el diferencial real del negocio. Un potencial paciente que llega por Google no encuentra razones suficientes para elegirlos frente a cualquier otra clínica dental del barrio.</p>
+      </div>
+      <div class="exec-block oport">
+        <h3>La oportunidad</h3>
+        <p>DOCMO tiene un diferenciador de mercado que ningún competidor identificado posee: la combinación de ATM + ortodoncia + apnea del sueño. Ese nicho no está siendo comunicado ni explotado en ninguno de sus canales digitales.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- OPP BOX -->
+  <div class="opp-box">
+    <div class="opp-icon">⚡</div>
+    <div class="opp-body">
+      <h2>Oportunidad estratégica clave detectada</h2>
+      <p>Nadie en Buenos Aires está comunicando claramente la conexión entre <strong>ATM y apnea del sueño</strong>. DOCMO tiene los conocimientos para posicionarse como el único lugar donde un paciente puede resolver el dolor de mandíbula <em>y</em> el problema de sueño desde la odontología. Ese diferenciador de mercado <strong>no está comunicado en ninguno de sus canales actuales</strong>.</p>
+    </div>
+  </div>
+
+  <!-- 1. WEB -->
+  <div id="web" class="section-card">
+    <div class="section-header">
+      <div class="section-icon icon-blue">🌐</div>
+      <div class="section-header-text">
+        <h2>Web — docmo-atmyortodoncia.com</h2>
+        <div class="sub">UX · Conversión · SEO · Estructura · Contenido</div>
+      </div>
+      <span class="score-badge badge-red">4 / 10</span>
+    </div>
+
+    <div class="two-col" style="margin-bottom:16px;">
+      <div class="finding finding-ok">
+        <h4>✅ Lo que funciona</h4>
+        <p>Botón de WhatsApp visible con mensaje predefinido (canal prioritario en Argentina). Formulario de contacto con validación. Datos de contacto completos y accesibles: teléfono, email, dirección y horario L–V 9–20h.</p>
+      </div>
+      <div class="finding finding-warn">
+        <h4>⚠️ Estructura básica</h4>
+        <p>La web tiene una estructura muy reducida para la cantidad de especialidades que ofrecen. Cada servicio diferenciado (ATM, ortodoncia, apnea del sueño, alineadores) convive en una sola página de servicios sin desarrollo propio.</p>
+      </div>
+    </div>
+
+    <div class="finding finding-bad" style="margin-bottom:12px;">
+      <h4>🚨 448 reseñas de plataformas que no aparecen en ningún lugar de la web</h4>
+      <p>Es el activo de confianza más valioso que tiene este negocio y está completamente ausente en la web. Un visitante que llega desde búsqueda orgánica no tiene forma de saber que hay 448 pacientes que los han valorado.</p>
+    </div>
+
+    <div class="finding finding-bad" style="margin-bottom:12px;">
+      <h4>🚨 Sin galería de casos ni resultados clínicos</h4>
+      <p>En odontología, los resultados visuales son el principal driver de conversión. No existe ninguna foto de resultado, caso antes/después, ni evidencia visual de los tratamientos realizados en toda la web.</p>
+    </div>
+
+    <div class="finding finding-bad" style="margin-bottom:12px;">
+      <h4>🚨 Sin información del equipo profesional</h4>
+      <p>El sitio no presenta a ningún profesional. No hay nombre, foto, especialidad ni credenciales visibles. En el sector salud, la confianza en la persona que va a tratar al paciente es un factor decisivo de conversión.</p>
+    </div>
+
+    <div class="finding finding-warn" style="margin-bottom:12px;">
+      <h4>⚠️ Email Gmail en un negocio profesional</h4>
+      <p><code style="background:#f1f5f9;padding:1px 6px;border-radius:4px;font-size:12px;">doc.atmyortodoncia@gmail.com</code> publicado como contacto principal. Transmite informalidad en un sector donde la confianza y el profesionalismo son decisivos.</p>
+    </div>
+
+    <div class="finding finding-warn">
+      <h4>⚠️ Cero posicionamiento SEO orgánico</h4>
+      <p>No hay blog, no hay artículos, no hay contenido educativo y no hay páginas individuales por especialidad. Búsquedas con alto intento de compra como "dolor de mandíbula CABA", "bruxismo tratamiento Buenos Aires" o "ortodoncia adultos Barrio Norte" no encuentran a DOCMO, aunque deberían ser su tráfico natural.</p>
+    </div>
+  </div>
+
+  <!-- 2. REDES SOCIALES -->
+  <div id="redes" class="section-card">
+    <div class="section-header">
+      <div class="section-icon icon-pink">📱</div>
+      <div class="section-header-text">
+        <h2>Redes Sociales</h2>
+        <div class="sub">Instagram · Facebook · YouTube</div>
+      </div>
+      <span class="score-badge badge-red">4 / 10</span>
+    </div>
+
+    <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:#6b7280;margin-bottom:12px;">Instagram — @atm_odontologia</div>
+    <div class="metric-row">
+      <div class="metric-card">
+        <div class="mval" style="color:#6366f1;">1.838</div>
+        <div class="mlabel">Seguidores</div>
+        <div class="mtag tag-warn">Bajo para 15 años</div>
+      </div>
+      <div class="metric-card">
+        <div class="mval" style="color:#ef4444;">1.525</div>
+        <div class="mlabel">Siguiendo</div>
+        <div class="mtag tag-bad">Alerta crítica</div>
+      </div>
+      <div class="metric-card">
+        <div class="mval" style="color:#22c55e;">143</div>
+        <div class="mlabel">Posts publicados</div>
+        <div class="mtag tag-ok">Volumen correcto</div>
+      </div>
+      <div class="metric-card">
+        <div class="mval" style="color:#f59e0b;">0.83</div>
+        <div class="mlabel">Ratio seg./sigu.</div>
+        <div class="mtag tag-bad">Muy bajo</div>
+      </div>
+    </div>
+
+    <div class="finding finding-bad" style="margin-bottom:12px;">
+      <h4>🚨 Ratio seguidos/seguidores anómalo — señal de crecimiento artificial</h4>
+      <p>Siguen 1.525 cuentas y tienen 1.838 seguidores. Esto indica uso de la táctica "follow-for-follow" en algún momento. Consecuencia directa: la mayoría de esos seguidores no son pacientes potenciales, lo que destruye el alcance orgánico real de cada publicación y convierte las métricas de engagement en datos poco confiables.</p>
+    </div>
+
+    <div class="finding finding-warn" style="margin-bottom:12px;">
+      <h4>⚠️ Crecimiento insuficiente para la trayectoria del negocio</h4>
+      <p>Una clínica especializada con 15 años operativa en CABA debería tener entre 5.000 y 15.000 seguidores en Instagram. 1.838 indica que la estrategia de contenido no ha generado crecimiento orgánico real ni captación de audiencia cualificada.</p>
+    </div>
+
+    <div class="finding finding-ok" style="margin-bottom:12px;">
+      <h4>✅ Existe canal de YouTube — @atmodontologia</h4>
+      <p>Tienen presencia en YouTube, lo cual es una ventaja. El contenido sobre ATM y apnea del sueño tiene alto potencial de búsqueda orgánica. Sin embargo, el canal aparece desconectado del resto de la estrategia digital.</p>
+    </div>
+
+    <div class="finding finding-warn">
+      <h4>⚠️ Facebook presente pero sin datos optimizados verificables</h4>
+      <p>Facebook tiene valor estratégico para el segmento 40+ que coincide exactamente con el perfil de paciente de ATM y apnea del sueño. No se pudo verificar si la gestión es activa y si el engagement es real.</p>
+    </div>
+  </div>
+
+  <!-- 3. REPUTACIÓN -->
+  <div id="reputacion" class="section-card">
+    <div class="section-header">
+      <div class="section-icon icon-green">⭐</div>
+      <div class="section-header-text">
+        <h2>Reputación Online</h2>
+        <div class="sub">Google · Directorios · Social Proof</div>
+      </div>
+      <span class="score-badge badge-green">7 / 10</span>
+    </div>
+
+    <div class="metric-row" style="margin-bottom:24px;">
+      <div class="metric-card">
+        <div class="mval" style="color:#f59e0b;">4.0 ⭐</div>
+        <div class="mlabel">Puntuación Google</div>
+        <div class="mtag tag-ok">Sólida</div>
+      </div>
+      <div class="metric-card">
+        <div class="mval" style="color:#3b82f6;">448</div>
+        <div class="mlabel">Reseñas en plataformas</div>
+        <div class="mtag tag-ok">Volumen alto</div>
+      </div>
+      <div class="metric-card">
+        <div class="mval" style="color:#22c55e;">2011</div>
+        <div class="mlabel">Año de fundación</div>
+        <div class="mtag tag-ok">15 años de historial</div>
+      </div>
+    </div>
+
+    <div class="finding finding-ok" style="margin-bottom:12px;">
+      <h4>✅ 448 reseñas es un activo competitivo significativo</h4>
+      <p>La mayoría de clínicas dentales de la zona tienen menos de 100 reseñas. 448 con 4.0 estrellas genera una posición privilegiada en los resultados de Google  y aporta credibilidad inmediata a quien busca dentistas en Barrio Norte.</p>
+    </div>
+
+    <div class="finding finding-bad" style="margin-bottom:12px;">
+      <h4>🚨 Las reseñas son invisibles para quien llega a la web</h4>
+      <p>Su activo de confianza más poderoso no está referenciado en ningún lugar de su propio sitio web. Un visitante que llega desde una búsqueda orgánica no tiene forma de saber que hay 448 pacientes que los han reseñado positivamente.</p>
+    </div>
+
+    <div class="finding finding-warn" style="margin-bottom:12px;">
+      <h4>⚠️ Ausencia verificable en Doctoralia</h4>
+      <p>Doctoralia es el directorio médico-dental más utilizado en Argentina para buscar especialistas y solicitar turnos. No tener un perfil activo con descripción, fotos y sistema de reservas significa perder pacientes que usan ese canal.</p>
+    </div>
+
+    <div class="finding finding-warn">
+      <h4>⚠️ Respuesta a reseñas no verificada</h4>
+      <p>No fue posible confirmar si responden las reseñas de Google (positivas o negativas). No responder reseñas —especialmente las negativas— impacta directamente en la percepción del negocio y en el posicionamiento en Google Maps.</p>
+    </div>
+  </div>
+
+  <!-- 4. OFERTA Y POSICIONAMIENTO -->
+  <div id="oferta" class="section-card">
+    <div class="section-header">
+      <div class="section-icon icon-purple">💎</div>
+      <div class="section-header-text">
+        <h2>Oferta y Posicionamiento</h2>
+        <div class="sub">Servicios · Precios · Diferenciación · Comunicación</div>
+      </div>
+      <span class="score-badge badge-orange">5 / 10</span>
+    </div>
+
+    <table class="audit-table" style="margin-bottom:24px;">
+      <thead>
+        <tr>
+          <th>Servicio</th>
+          <th>Visibilidad en web</th>
+          <th>Potencial diferenciador</th>
+          <th>Estado actual</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>ATM / Disfunción temporomandibular</strong></td>
+          <td>Listado en página de servicios</td>
+          <td><span style="color:#dc2626;font-weight:700;">Muy alto</span> — especialidad escasa</td>
+          <td><span class="pill pill-orange">Infrautilizado</span></td>
+        </tr>
+        <tr>
+          <td><strong>Apnea del sueño y roncopatías</strong></td>
+          <td>Listado en página de servicios</td>
+          <td><span style="color:#dc2626;font-weight:700;">Muy alto</span> — casi sin competencia</td>
+          <td><span class="pill pill-orange">Infrautilizado</span></td>
+        </tr>
+        <tr>
+          <td><strong>Ortodoncia</strong></td>
+          <td>Listado en página de servicios</td>
+          <td><span style="color:#d97706;font-weight:700;">Alto</span> — mercado competido</td>
+          <td><span class="pill pill-orange">Sin casos visuales</span></td>
+        </tr>
+        <tr>
+          <td><strong>Alineadores invisibles</strong></td>
+          <td>Listado en página de servicios</td>
+          <td><span style="color:#d97706;font-weight:700;">Alto</span> — demanda creciente</td>
+          <td><span class="pill pill-orange">Sin diferenciación</span></td>
+        </tr>
+        <tr>
+          <td><strong>Blanqueamiento dental</strong></td>
+          <td>Listado en página de servicios</td>
+          <td><span style="color:#6b7280;font-weight:700;">Bajo</span> — muy competido</td>
+          <td><span class="pill pill-gray">Servicio básico</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="finding finding-bad" style="margin-bottom:12px;">
+      <h4>🚨 El diferenciador real no está comunicado en ningún canal</h4>
+      <p>ATM + apnea del sueño es una combinación rarísima en el mercado dental de CABA. Sin embargo, se presenta como un ítem más en una lista de 6 servicios, al mismo nivel que el blanqueamiento dental. El mensaje de marca no refleja en absoluto la especialización real del negocio.</p>
+    </div>
+
+    <div class="finding finding-warn">
+      <h4>⚠️ Sin referencias económicas de ningún tipo</h4>
+      <p>Es comprensible en el contexto económico argentino, pero la ausencia total de cualquier referencia al costo o accesibilidad de los servicios (rangos, "consulta inicial sin cargo", financiación disponible) genera fricción en la decisión de contacto.</p>
+    </div>
+  </div>
+
+  <!-- 5. EMBUDO DE VENTAS -->
+  <div id="embudo" class="section-card">
+    <div class="section-header">
+      <div class="section-icon icon-orange">🔁</div>
+      <div class="section-header-text">
+        <h2>Embudo de Ventas — Customer Journey</h2>
+        <div class="sub">Descubrimiento · Consideración · Conversión · Post-venta</div>
+      </div>
+      <span class="score-badge badge-red">4 / 10</span>
+    </div>
+
+    <div class="funnel" style="margin-bottom:24px;">
+      <div class="funnel-step">
+        <div class="funnel-left">
+          <div class="funnel-dot" style="background:#3b82f6;">1</div>
+          <div class="funnel-line"></div>
+        </div>
+        <div class="funnel-content">
+          <h4>Descubrimiento</h4>
+          <p> Las 448 reseñas posicionan bien, búsqueda orgánica por síntomas (dolor mandíbula, bruxismo), Instagram y Facebook.</p>
+        </div>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-left">
+          <div class="funnel-dot" style="background:#f59e0b;">2</div>
+          <div class="funnel-line"></div>
+        </div>
+        <div class="funnel-content">
+          <h4>Consideración — Llegan a la web</h4>
+          <p>El usuario busca confirmación de que es el lugar correcto. Encuentra información de servicios básica, sin equipo, sin casos clínicos y sin reseñas visibles.</p>
+          <span class="leak">⚠️ Fuga alta — la web no proporciona las razones suficientes para decidir</span>
+        </div>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-left">
+          <div class="funnel-dot" style="background:#8b5cf6;">3</div>
+          <div class="funnel-line"></div>
+        </div>
+        <div class="funnel-content">
+          <h4>Intención de contacto</h4>
+          <p>Quienes persisten pueden contactar por WhatsApp, formulario o teléfono. WhatsApp es el canal más efectivo en el mercado argentino.</p>
+          <span class="leak">⚠️ Sin retargeting — quien abandona la web no vuelve a ser impactado</span>
+        </div>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-left">
+          <div class="funnel-dot" style="background:#22c55e;">4</div>
+          <div class="funnel-line"></div>
+        </div>
+        <div class="funnel-content">
+          <h4>Conversión — Turno / Consulta</h4>
+          <p>El paciente agenda turno. No hay automatización de seguimiento, recordatorios ni captación de datos para retención futura.</p>
+        </div>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-left">
+          <div class="funnel-dot" style="background:#94a3b8;">5</div>
+        </div>
+        <div class="funnel-content">
+          <h4>Post-venta — <span style="color:#ef4444;">Esta fase no existe digitalmente</span></h4>
+          <p>No hay sistema de seguimiento post-consulta, email de bienvenida, solicitud activa de reseñas, programa de referidos ni comunicación continua con pacientes existentes.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="finding finding-bad">
+      <h4>🚨 Fase de captación incompleta y post-venta inexistente</h4>
+      <p>
+        <strong>Sin lead magnet:</strong> no hay mecanismo para capturar el interés de quien no está listo para agendar aún.<br><br>
+        <strong>Sin captación de email:</strong> ninguna forma de mantener relación con prospectos que visitaron la web.<br><br>
+        <strong>Sin remarketing:</strong> sin píxel de Meta ni Google, los usuarios que abandonan la web desaparecen para siempre.<br><br>
+        <strong>Sin turnos online directos:</strong> no hay integración con Doctoralia ni ningún sistema de reserva sin fricción.<br><br>
+        <strong>Post-venta inexistente:</strong> los pacientes existentes no reciben comunicación activa, lo que impide la recurrencia, el upsell y los referidos sistemáticos.
+      </p>
+    </div>
+  </div>
+
+  <!-- 6. COHERENCIA DE MARCA -->
+  <div id="marca" class="section-card">
+    <div class="section-header">
+      <div class="section-icon icon-red">🎨</div>
+      <div class="section-header-text">
+        <h2>Coherencia de Marca</h2>
+        <div class="sub">Nombre · Canales · Identidad · Mensajes</div>
+      </div>
+      <span class="score-badge badge-red">3 / 10</span>
+    </div>
+
+    <div class="coherence-grid" style="margin-bottom:24px;">
+      <div class="coherence-item">
+        <div class="coherence-icon">🌐</div>
+        <div class="coherence-body">
+          <div class="clabel">Dominio web</div>
+          <div class="cval">DOCMO ATM y Ortodoncia</div>
+          <div class="cstatus cstatus-ok">✓ Nombre de referencia</div>
+        </div>
+      </div>
+      <div class="coherence-item">
+        <div class="coherence-icon">📷</div>
+        <div class="coherence-body">
+          <div class="clabel">Instagram</div>
+          <div class="cval">ATM Odontología®️</div>
+          <div class="cstatus cstatus-bad">✗ Nombre completamente diferente</div>
+        </div>
+      </div>
+      <div class="coherence-item">
+        <div class="coherence-icon">📘</div>
+        <div class="coherence-body">
+          <div class="clabel">Facebook</div>
+          <div class="cval">DOC ATM y Ortodoncia</div>
+          <div class="cstatus cstatus-bad">✗ Falta la "M" de DOCMO</div>
+        </div>
+      </div>
+      <div class="coherence-item">
+        <div class="coherence-icon">📍</div>
+        <div class="coherence-body">
+          <div class="clabel">Google Business</div>
+          <div class="cval">Dominio negocio.site (no personalizado)</div>
+          <div class="cstatus cstatus-bad">✗ Sin dominio propio en la ficha</div>
+        </div>
+      </div>
+      <div class="coherence-item">
+        <div class="coherence-icon">📧</div>
+        <div class="coherence-body">
+          <div class="clabel">Email de contacto</div>
+          <div class="cval">@gmail.com</div>
+          <div class="cstatus cstatus-bad">✗ No corporativo</div>
+        </div>
+      </div>
+      <div class="coherence-item">
+        <div class="coherence-icon">▶️</div>
+        <div class="coherence-body">
+          <div class="clabel">YouTube</div>
+          <div class="cval">@atmodontologia</div>
+          <div class="cstatus cstatus-warn">⚠ Nombre distinto al de la web</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="finding finding-bad" style="margin-bottom:12px;">
+      <h4>🚨 El nombre de marca es diferente en cada canal digital</h4>
+      <p>Un paciente que ve <em>"ATM Odontología"</em> en Instagram, luego busca <em>"DOCMO ATM"</em> en Google y llega a un Facebook que dice <em>"DOC ATM y Ortodoncia"</em> puede pensar que son negocios distintos o que la información es incorrecta. Esta fragmentación destruye el reconocimiento de marca y dificulta que los pacientes satisfechos recomienden correctamente el negocio.</p>
+    </div>
+
+    <div class="finding finding-warn">
+      <h4>⚠️ El símbolo ® en Instagram no se corresponde con coherencia de marca</h4>
+      <p>El perfil de Instagram usa "ATM Odontología®️", sugiriendo una marca registrada. Sin embargo, el nombre registrado no es el mismo que se usa en la web, Facebook o Google Business, lo que indica inconsistencia en la identidad de marca.</p>
+    </div>
+  </div>
+
+  <!-- 7. COMPETENCIA -->
+  <div id="competencia" class="section-card">
+    <div class="section-header">
+      <div class="section-icon icon-teal">🏆</div>
+      <div class="section-header-text">
+        <h2>Contexto Competitivo</h2>
+        <div class="sub">Clínicas identificadas en CABA con oferta comparable</div>
+      </div>
+    </div>
+
+    <table class="audit-table" style="margin-bottom:24px;">
+      <thead>
+        <tr>
+          <th>Competidor</th>
+          <th>Ubicación</th>
+          <th>Especialidad principal</th>
+          <th>Posición vs DOCMO</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Congreso Dental</strong></td>
+          <td>Riobamba 189</td>
+          <td>Odontología general / Ortodoncia</td>
+          <td><span class="pill pill-blue">Sin especialidad ATM</span></td>
+        </tr>
+        <tr>
+          <td><strong>Solución Dental</strong></td>
+          <td>Av. Cabildo 1145</td>
+          <td>ATM (mencionado)</td>
+          <td><span class="pill pill-red">Competencia directa parcial</span></td>
+        </tr>
+        <tr>
+          <td><strong>Healthy Dent</strong></td>
+          <td>Riobamba 972</td>
+          <td>Odontología general</td>
+          <td><span class="pill pill-blue">Sin especialidad ATM</span></td>
+        </tr>
+        <tr>
+          <td><strong>Zona Brackets</strong></td>
+          <td>Av. Sta. Fe 2245</td>
+          <td>Solo ortodoncia</td>
+          <td><span class="pill pill-blue">Sin ATM ni sueño</span></td>
+        </tr>
+        <tr>
+          <td><strong>Pablo Vitale Ortodoncia</strong></td>
+          <td>Rodríguez Peña 797</td>
+          <td>Solo ortodoncia</td>
+          <td><span class="pill pill-blue">Sin ATM ni sueño</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="finding finding-info">
+      <h4>💡 La combinación ATM + apnea del sueño no tiene competencia directa identificada</h4>
+      <p>Ninguno de los competidores identificados en el área combina ATM, ortodoncia y apnea del sueño bajo una misma marca. DOCMO tiene una posición de mercado potencialmente única en ese nicho que actualmente no está siendo comunicada ni explotada en ningún canal digital.</p>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p><strong>DOCMO ATM y Ortodoncia</strong> — Billinghurst 1730, CABA, Buenos Aires</p>
+  <p>Auditoría de Negocio Digital · <strong>8 de junio de 2026</strong> · Todos los datos extraídos de fuentes públicas</p>
+</footer>
+
+</body>
+</html>
